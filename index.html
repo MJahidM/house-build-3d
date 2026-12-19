@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dbe8f4">
+<title>House Build: Foundation to Completion</title>
+<style>
+:root{--card:rgba(255,255,255,.95);--ink:#1c2632;--mute:#5a6878;--line:#d3dce6;--acc:#2f6fd0;--accSoft:#e4eefb;--hh:72px;--dh:112px;
+--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+body.bp{--card:rgba(12,35,66,.94);--ink:#e5f1ff;--mute:#9bb6d8;--line:#2a4b77;--acc:#5ec8ff;--accSoft:#173a66}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;color:var(--ink);font:14px/1.38 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+body{background:linear-gradient(180deg,#b9d6f0 0%,#dce9f5 45%,#f2f5f8 100%)}
+body.bp{background:radial-gradient(ellipse at 50% 40%,#123a6b 0%,#0a2244 70%,#071a35 100%)}
+body.cm{background:linear-gradient(180deg,#d9dde2 0%,#eceef0 50%,#f7f7f6 100%)}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+header{position:fixed;top:0;left:0;right:0;z-index:20;padding:calc(7px + var(--sat)) calc(12px + var(--sar)) 6px calc(12px + var(--sal));background:var(--card);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+header h1{margin:0;font-size:16.5px;font-weight:750;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header p{margin:1px 0 0;font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#legend{display:flex;gap:12px;overflow-x:auto;padding:6px 0 1px;font-size:11.5px;color:var(--mute);scrollbar-width:none}
+#legend::-webkit-scrollbar{display:none}
+#legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#legend i{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px rgba(20,40,70,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#info{position:fixed;z-index:15;top:calc(var(--hh) + 8px);left:calc(8px + var(--sal));right:calc(8px + var(--sar));max-height:calc(100% - var(--hh) - var(--dh) - 24px);overflow:auto;overscroll-behavior:contain}
+#infoHead{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 12px;border:0;background:none;text-align:left}
+.num{flex:none;display:inline-grid;place-items:center;min-width:38px;height:38px;padding:0 6px;border-radius:11px;color:#fff;font-weight:800;font-size:18px;background:#888}
+#infoHead .t{flex:1;min-width:0}
+#infoHead b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#infoHead small{display:block;color:var(--mute);font-size:12px}
+.chev{flex:none;font-size:14px;color:var(--mute);transition:transform .2s}
+#info.open .chev{transform:rotate(180deg)}
+#info .more{display:none;padding:0 14px 12px}
+#info.open .more{display:block}
+#info .more p{margin:0 0 8px;font-size:13.5px}
+#info .more p b{color:var(--mute);font-weight:650;margin-right:4px}
+.subs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 11px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:13px;text-align:left;line-height:1.2}
+.chip .id{font-weight:800;font-size:12px;padding:2px 6px;border-radius:7px;background:var(--accSoft);color:var(--ink)}
+.chip.on{color:#fff;border-color:transparent;background:var(--pc,#2f6fd0)}
+.chip.on .id{background:rgba(255,255,255,.25);color:#fff}
+.chip.part{border-color:var(--pc,#2f6fd0);box-shadow:inset 0 0 0 1px var(--pc,#2f6fd0)}
+#dock{position:fixed;z-index:18;left:0;right:0;bottom:0;padding:8px calc(8px + var(--sar)) calc(8px + var(--sab)) calc(8px + var(--sal));background:var(--card);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#tools{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+#tools::-webkit-scrollbar{display:none}
+.btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 13px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:13.5px;font-weight:600;white-space:nowrap}
+.btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
+body.bp .btn.on{color:#04213f}
+.btn:active,.chip:active{transform:scale(.97)}
+select.btn{-webkit-appearance:none;appearance:none;padding-right:28px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+#stepbar{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+#stepmid{min-width:0;text-align:center}
+#steplabel{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#steplabel b{color:var(--ink)}
+input[type=range]{width:100%;height:30px;margin:0;accent-color:var(--acc);touch-action:pan-x}
+#panel{position:fixed;z-index:30;left:0;right:0;bottom:0;max-height:45%;display:flex;flex-direction:column;border-radius:18px 18px 0 0;padding-bottom:var(--sab);transform:translateY(105%);transition:transform .25s ease;visibility:hidden}
+#panel.open{transform:none;visibility:visible}
+#panelHead{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line)}
+#panelHead h2{flex:1;margin:0 0 0 4px;font-size:15px}
+#plist{overflow:auto;padding:8px 10px 14px;overscroll-behavior:contain}
+.row{border-bottom:1px solid var(--line);padding:6px 0}
+.rowtop{display:flex;gap:6px;align-items:stretch}
+.rowtop .chip{flex:1}
+.rowtop .chip .tt{flex:1}
+.rowtop .chip small{opacity:.8;font-size:11.5px}
+.exp{flex:none;width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px}
+.row .subs{display:none;padding:6px 0 2px 8px}
+.row.x .subs{display:flex}
+.row.x .exp{transform:rotate(180deg)}
+#msg{position:fixed;inset:0;display:none;place-items:center;padding:24px;text-align:center;z-index:50;background:#f2f5f8;font-size:16px}
+#toast{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(var(--dh) + 12px);padding:8px 14px;border-radius:12px;background:rgba(20,30,45,.88);color:#fff;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.show{opacity:1}
+@media (min-width:900px){
+ header h1{font-size:19px}
+ header p{font-size:12.5px}
+ #info{left:calc(12px + var(--sal));right:auto;width:360px;max-height:calc(100% - var(--hh) - 24px)}
+ #info .more{display:block}
+ .chev{display:none}
+ #infoHead{cursor:default}
+ #dock{left:384px;right:12px;bottom:12px;border-radius:16px;border:1px solid var(--line);box-shadow:0 6px 24px rgba(20,40,70,.12)}
+ #tools{flex-wrap:wrap;overflow:visible}
+ #panel{left:auto;right:12px;top:calc(var(--hh) + 8px);bottom:calc(var(--dh) + 24px);width:370px;max-height:none;border-radius:16px;transform:translateX(110%)}
+ #panel.open{transform:none}
+ #toast{left:calc(50% + 186px)}
+}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-label="3D model of the house"></canvas>
+<header id="hdr">
+ <h1>House Build: Foundation to Completion</h1>
+ <p>CMCE 1114 Materials and Methods of Construction - class house, sheet A-1</p>
+ <div id="legend"></div>
+</header>
+<section id="info" class="card" aria-live="polite">
+ <button id="infoHead" type="button"><span class="num" id="iNum">1</span><span class="t"><b id="iTitle"></b><small id="iSub"></small></span><span class="chev">&#9662;</span></button>
+ <div class="more">
+  <p><b>What:</b><span id="iWhat"></span></p>
+  <p><b>Why now:</b><span id="iWhy"></span></p>
+  <p><b>Blueprint:</b><span id="iSpec"></span></p>
+  <div class="subs" id="iSubs"></div>
+ </div>
+</section>
+<div id="dock">
+ <div id="tools">
+  <button class="btn" id="bParts" type="button">&#9776; Components</button>
+  <button class="btn" id="bOutline" type="button">Outline</button>
+  <button class="btn" id="bAll" type="button">Show all</button>
+  <button class="btn" id="bOnly" type="button">This step only</button>
+  <button class="btn" id="bTags" type="button">Number tags</button>
+  <button class="btn" id="bCut" type="button">Cutaway</button>
+  <select class="btn" id="sColor" aria-label="Color scheme">
+   <option value="phase">Color: by phase</option>
+   <option value="real">Color: realistic</option>
+   <option value="cm">Color: class model</option>
+   <option value="bp">Color: blueprint</option>
+  </select>
+  <button class="btn" id="bReset" type="button">Reset view</button>
+ </div>
+ <div id="stepbar">
+  <button class="btn" id="bPrev" type="button" aria-label="Previous step">&#9664; Prev</button>
+  <div id="stepmid"><div id="steplabel"></div><input type="range" id="slider" min="1" max="25" step="1" value="1" aria-label="Build step"></div>
+  <button class="btn" id="bNext" type="button" aria-label="Next step">Next &#9654;</button>
+ </div>
+</div>
+<aside id="panel" class="card" aria-label="Components">
+ <div id="panelHead"><h2>Components</h2><button class="btn" id="pAll" type="button">Show all</button><button class="btn" id="pClear" type="button">Clear</button><button class="btn" id="pClose" type="button" aria-label="Close">&#10005;</button></div>
+ <div id="plist"></div>
+</aside>
+<div id="toast"></div>
+<div id="msg"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+'use strict';
+/* ================= COMPONENT DATA (build order) =================
+   Units: 1 = 1 foot. Origin at the south-west outside corner of the foundation.
+   x runs north along the 30'-0" length, z runs east across the 20'-0" width, y is up.
+   Top of the first-floor subfloor is y = 0. */
+const PHASES = {
+  Site:       '#b07d43',
+  Foundation: '#7d8b99',
+  Floor:      '#e09a1f',
+  Walls:      '#3a86d4',
+  Roof:       '#d24b3a',
+  Envelope:   '#21a387',
+  Systems:    '#8a59c9',
+  Finishes:   '#46a04a'
+};
+const STEPS = [
+ {n:1,title:'Site layout and excavation',phase:'Site',
+  what:'The house corners are located with batter boards and string lines, then the cellar hole is dug to below footing depth.',
+  why:'Every later dimension is measured from these lines, and the hole must exist before any concrete can be placed.',
+  spec:'Footprint 30\'-0" x 20\'-0"; cellar floor 7\'-0" below the first floor; about 2\'-0" of working room dug outside the walls.',
+  subs:[{id:'1A',title:'Batter boards and string lines',build:b_1A},{id:'1B',title:'Excavated cellar pit',build:b_1B}]},
+ {n:2,title:'Footings',phase:'Foundation',
+  what:'Concrete footings spread the weight of the walls, the girder columns and the chimney over a wider area of soil.',
+  why:'Footings are the lowest element and must be placed and cured before anything is built on them.',
+  spec:'Continuous wall footing 1\'-8" wide x 10" deep; column footings 2\'-0" x 2\'-0" x 1\'-0"; separate chimney footing.',
+  subs:[{id:'2A',title:'Continuous wall footing',build:b_2A},{id:'2B',title:'Column spread footings',build:b_2B},{id:'2C',title:'Chimney footing',build:b_2C}]},
+ {n:3,title:'Foundation walls',phase:'Foundation',
+  what:'Poured concrete walls 8 inches thick enclose the cellar and carry the house above grade.',
+  why:'The walls sit on the cured footing and must be in place before any floor framing can bear on them.',
+  spec:'8" concrete walls, top about 1\'-6" above grade; cellar windows 2\'-8" x 1\'-4"; formed pockets for the girder at both end walls.',
+  subs:[{id:'3A',title:'Concrete foundation walls',build:b_3A},{id:'3B',title:'Cellar window openings and frames',build:b_3B},{id:'3C',title:'Girder pockets with bearing plates',build:b_3C}]},
+ {n:4,title:'Dampproofing and drainage',phase:'Foundation',
+  what:'A bituminous coating on the outside of the wall and a perforated drain pipe in crushed stone keep groundwater out of the cellar.',
+  why:'This work needs the outside face of the wall exposed, so it is done before backfill.',
+  spec:'Dampproofing from footing to grade; 4" perforated footing drain set in crushed stone.',
+  subs:[{id:'4A',title:'Dampproofing on outside of wall',build:b_4A},{id:'4B',title:'Footing drain pipe in gravel',build:b_4B}]},
+ {n:5,title:'Columns and girder',phase:'Foundation',
+  what:'A built-up wood girder runs down the middle of the cellar on two concrete-filled steel pipe columns, cutting the floor joist span in half.',
+  why:'The floor joists cannot be set until their middle support is in place.',
+  spec:'Girder 3-2x8 at mid-width with ends in wall pockets; 3-1/2" Lally columns at 10\'-0" on center on 2\'-0" square footings.',
+  subs:[{id:'5A',title:'Lally columns',build:b_5A},{id:'5B',title:'Built-up wood girder (3-2x8)',build:b_5B}]},
+ {n:6,title:'Sill assembly',phase:'Floor',
+  what:'A foam sill sealer, anchor bolts cast into the wall and a 2x6 sill plate tie the wood frame to the concrete.',
+  why:'The sill is the first piece of wood on the foundation and the base for every floor joist.',
+  spec:'1/2" anchor bolts about 6\'-0" on center; 2x6 sill plate on sill sealer.',
+  subs:[{id:'6A',title:'Sill sealer',build:b_6A},{id:'6B',title:'Anchor bolts',build:b_6B},{id:'6C',title:'2x6 sill plate',build:b_6C}]},
+ {n:7,title:'Floor framing',phase:'Floor',
+  what:'Rim joists and 2x8 floor joists at 16 inches on center form the first-floor platform, braced with blocking, with a framed opening for the cellar stair.',
+  why:'The floor platform becomes the working deck on which the walls are framed and raised.',
+  spec:'2x8 joists 16" on center spanning from the long walls to the girder; 2x8 rim all around; doubled headers and trimmers at the stair.',
+  subs:[{id:'7A',title:'Rim (header) joists',build:b_7A},{id:'7B',title:'Floor joists 16" o.c.',build:b_7B},{id:'7C',title:'Bridging and blocking',build:b_7C},{id:'7D',title:'Stair opening headers and trimmers',build:b_7D}]},
+ {n:8,title:'Subfloor',phase:'Floor',
+  what:'Sheets of 3/4 inch plywood are glued and nailed across the joists to make the floor deck.',
+  why:'The deck stiffens the platform and gives a flat surface for laying out and raising the walls.',
+  spec:'3/4" plywood, 4\' x 8\' sheets laid across the joists with staggered end joints.',
+  subs:[{id:'8A',title:'3/4" plywood subfloor panels',build:b_8A}]},
+ {n:9,title:'Cellar slab and backfill',phase:'Foundation',
+  what:'Gravel, a plastic vapor barrier and a 4 inch concrete slab make the cellar floor, and soil is placed back against the outside of the walls.',
+  why:'Backfill waits until the floor deck braces the top of the walls, so soil pressure cannot push them inward.',
+  spec:'4" concrete slab on vapor barrier on gravel; compacted backfill to rough grade.',
+  subs:[{id:'9A',title:'Gravel base',build:b_9A},{id:'9B',title:'Vapor barrier',build:b_9B},{id:'9C',title:'4" concrete slab',build:b_9C},{id:'9D',title:'Backfill and rough grade',build:b_9D}]},
+ {n:10,title:'Exterior wall framing',phase:'Walls',
+  what:'2x4 stud walls with a single bottom plate and a double top plate form the four exterior walls.',
+  why:'Walls are framed flat on the finished deck and tilted up once the floor is complete.',
+  spec:'2x4 studs 16" on center; 8\'-0" to top of plate; double 2x4 top plate; three-stud corner posts.',
+  subs:[{id:'10A',title:'Bottom (sole) plates',build:b_10A},{id:'10B',title:'Studs 16" o.c.',build:b_10B},{id:'10C',title:'Corner posts',build:b_10C},{id:'10D',title:'Double top plates',build:b_10D}]},
+ {n:11,title:'Door and window openings',phase:'Walls',
+  what:'Each opening is framed with king studs, jack studs, a doubled header, a rough sill and cripple studs.',
+  why:'Openings are framed together with the walls so the loads above are carried around each hole.',
+  spec:'Doors 3\'-0" x 6\'-8"; windows 3\'-0" x 4\'-6" and one 6\'-0" x 4\'-6" picture window; doubled 2x8 headers.',
+  subs:[{id:'11A',title:'Headers (doubled 2x8)',build:b_11A},{id:'11B',title:'King studs',build:b_11B},{id:'11C',title:'Jack (trimmer) studs',build:b_11C},{id:'11D',title:'Rough sills',build:b_11D},{id:'11E',title:'Cripple studs',build:b_11E}]},
+ {n:12,title:'Interior partitions and stair',phase:'Walls',
+  what:'Non-bearing 2x4 partitions enclose the bathroom, kitchen and cellar stair, and the stair is set into the floor opening.',
+  why:'Partitions go up once the exterior walls are plumb and braced; the stair gives safe access to the cellar for later trades.',
+  spec:'2x4 partitions 16" on center; cellar stair with 12 risers from the first floor to the slab.',
+  subs:[{id:'12A',title:'Partition plates and studs',build:b_12A},{id:'12B',title:'Cellar stair',build:b_12B}]},
+ {n:13,title:'Ceiling joists',phase:'Roof',
+  what:'2x6 ceiling joists span across the house on the top plates, with an opening framed for the attic scuttle.',
+  why:'They tie the tops of the long walls together before the rafters push outward on them.',
+  spec:'2x6 ceiling joists 16" on center across the 20\'-0" width; scuttle opening to the attic.',
+  subs:[{id:'13A',title:'2x6 ceiling joists',build:b_13A},{id:'13B',title:'Attic scuttle opening',build:b_13B}]},
+ {n:14,title:'Roof framing',phase:'Roof',
+  what:'2x6 rafters on a 2x8 ridge board form the gable roof, with collar ties, gable-end studs and a 1 foot overhang.',
+  why:'Roof framing follows the ceiling joists, which resist the outward thrust of the rafters at the plates.',
+  spec:'6 in 12 slope; 2x6 rafters 16" on center; 2x8 ridge board; collar ties at every third pair; 1\'-0" overhang with fascia.',
+  subs:[{id:'14A',title:'Ridge board (2x8)',build:b_14A},{id:'14B',title:'Rafters (2x6) 16" o.c.',build:b_14B},{id:'14C',title:'Collar ties',build:b_14C},{id:'14D',title:'Gable-end studs',build:b_14D},{id:'14E',title:'Fascia, fly rafters and overhang',build:b_14E}]},
+ {n:15,title:'Wall sheathing and wrap',phase:'Envelope',
+  what:'Plywood sheathing braces the walls, and 15 lb felt sheds any water that gets behind the siding.',
+  why:'It closes in the wall framing before windows and siding are installed.',
+  spec:'3/4" plywood wall sheathing; 15 lb felt.',
+  subs:[{id:'15A',title:'Plywood wall sheathing',build:b_15A,clip:1},{id:'15B',title:'15 lb felt / house wrap',build:b_15B,clip:1}]},
+ {n:16,title:'Roof sheathing and roofing',phase:'Roof',
+  what:'A plywood roof deck, drip edge, felt underlayment, asphalt shingles and a ridge cap make the roof weathertight.',
+  why:'The roof is dried in early so the inside stays dry for all the trades that follow.',
+  spec:'Plywood roof sheathing; drip edge at eaves and rakes; 15 lb felt; asphalt shingles at about 5" exposure; ridge cap.',
+  subs:[{id:'16A',title:'Plywood roof sheathing',build:b_16A,clip:1},{id:'16B',title:'Drip edge',build:b_16B,clip:1},{id:'16C',title:'Felt underlayment',build:b_16C,clip:1},{id:'16D',title:'Asphalt shingles',build:b_16D,clip:1},{id:'16E',title:'Ridge cap',build:b_16E,clip:1}]},
+ {n:17,title:'Chimney',phase:'Envelope',
+  what:'A brick chimney rises from its own footing outside the north wall to 2 feet above the ridge.',
+  why:'It is built after the roof is framed and sheathed so it can be flashed into the roof.',
+  spec:'Brick chimney 2\'-0" x 2\'-8"; top 2\'-0" above the ridge; metal flashing where it passes the roof.',
+  subs:[{id:'17A',title:'Brick chimney',build:b_17A},{id:'17B',title:'Chimney flashing and cap',build:b_17B}]},
+ {n:18,title:'Windows and doors',phase:'Envelope',
+  what:'Window units and the front and rear doors are set in the rough openings, and the cellar windows are glazed.',
+  why:'Setting them after the felt lets the flashing lap correctly, and it closes the house in.',
+  spec:'Double-hung windows 3\'-0" x 4\'-6"; picture window 6\'-0" x 4\'-6"; doors 3\'-0" x 6\'-8".',
+  subs:[{id:'18A',title:'Windows',build:b_18A},{id:'18B',title:'Front and rear doors',build:b_18B},{id:'18C',title:'Cellar window glazing',build:b_18C}]},
+ {n:19,title:'Exterior finish',phase:'Envelope',
+  what:'Horizontal lap siding, corner boards, window and door trim, gutters and leaders finish the outside.',
+  why:'Siding goes on after windows and doors so the trim can lap over their edges.',
+  spec:'Horizontal lap siding; 1x4 corner boards; casings at every opening; one gutter on each long eave with leaders to grade.',
+  subs:[{id:'19A',title:'Lap siding',build:b_19A,clip:1},{id:'19B',title:'Corner boards and trim',build:b_19B,clip:1},{id:'19C',title:'Gutters and leaders',build:b_19C}]},
+ {n:20,title:'Stoop and steps',phase:'Site',
+  what:'A concrete front stoop with steps and a decorative iron railing serves the front door, and rear steps serve the south door.',
+  why:'Steps are built after the exterior finish so they are not damaged by work on the walls.',
+  spec:'Concrete stoop and steps at the east door; decorative iron railing; concrete rear steps at the south end.',
+  subs:[{id:'20A',title:'Front stoop and steps',build:b_20A},{id:'20B',title:'Decorative iron railing',build:b_20B},{id:'20C',title:'Rear steps',build:b_20C}]},
+ {n:21,title:'Mechanical, electrical and plumbing rough-in',phase:'Systems',
+  what:'Drain and vent piping, electrical wiring and the heating unit with its ducts are installed while the walls are still open.',
+  why:'Rough-in must happen and be inspected before insulation and drywall cover the framing.',
+  spec:'4" cast-iron stack with house trap, 4" through the roof; electric meter and panel; warm-air furnace with a duct trunk in the cellar.',
+  subs:[{id:'21A',title:'Plumbing riser and house trap',build:b_21A},{id:'21B',title:'Vent stack through roof',build:b_21B},{id:'21C',title:'Electrical panel and runs',build:b_21C},{id:'21D',title:'Heating unit and duct trunk',build:b_21D}]},
+ {n:22,title:'Insulation',phase:'Envelope',
+  what:'Batts fill the exterior wall cavities and cover the attic floor.',
+  why:'Insulation goes in after the rough-in inspection and before drywall closes the cavities.',
+  spec:'Batts in the 2x4 exterior walls; thicker batts on the attic floor between the ceiling joists.',
+  subs:[{id:'22A',title:'Wall batts',build:b_22A,clip:1},{id:'22B',title:'Attic insulation',build:b_22B,clip:1}]},
+ {n:23,title:'Drywall',phase:'Finishes',
+  what:'Gypsum board is fastened to the inside of the exterior walls and the ceiling, then taped and finished.',
+  why:'Drywall follows insulation and the inspection of everything inside the walls.',
+  spec:'1/2" gypsum board on walls and ceiling.',
+  subs:[{id:'23A',title:'Wall and ceiling drywall',build:b_23A,clip:1}]},
+ {n:24,title:'Interior finishes',phase:'Finishes',
+  what:'Finish flooring, kitchen cabinets and bathroom fixtures complete the interior.',
+  why:'Finishes come last inside so earlier trades cannot damage them.',
+  spec:'Wood finish floor; kitchen base and wall cabinets; tub, toilet and lavatory.',
+  subs:[{id:'24A',title:'Finish flooring',build:b_24A},{id:'24B',title:'Kitchen cabinets',build:b_24B},{id:'24C',title:'Bathroom fixtures',build:b_24C}]},
+ {n:25,title:'Final grade and completion',phase:'Site',
+  what:'Topsoil is spread and sloped away from the house, the lawn is planted and the front walk is poured.',
+  why:'With heavy equipment and trades finished, the yard can be completed without damage.',
+  spec:'Finish grade sloped away from the foundation; concrete front walk.',
+  subs:[{id:'25A',title:'Finish grade and lawn',build:b_25A},{id:'25B',title:'Front walk',build:b_25B}]}
+];
+
+/* ================= DIMENSIONS ================= */
+const IN = 1/12, T2 = 1.5*IN, D4 = 3.5*IN, D6 = 5.5*IN, D8 = 7.25*IN, WT = D4;
+const L = 30, WD = 20;
+const Y_JT = -0.75*IN, Y_JB = Y_JT - D8;            // floor joist top / bottom
+const Y_SILLT = Y_JB, Y_SILLB = Y_SILLT - T2;          // sill plate
+const Y_FT = Y_SILLB - 0.25*IN;                        // top of foundation wall
+const GRADE = Y_FT - 1.5;
+const SLAB_TOP = -7.0, SLAB_BOT = SLAB_TOP - 4*IN, FOOT_TOP = SLAB_BOT - 4*IN, FOOT_BOT = FOOT_TOP - 10*IN;
+const FW = 8*IN;                                       // foundation wall thickness
+const STUD_TOP = 8 - 2*T2, HEAD = 6.9;
+const RD = D6*Math.sqrt(1.25);                         // vertical depth of a 2x6 rafter at 6:12
+const GIR_B = Y_JB - D8;                               // girder bottom
+const PIT = {x0:-2, x1:33, z0:-2, z1:22};
+const CH = {x0:30.15, x1:32.15, z0:4, z1:4+32*IN, top:15.6};
+const STAIR = {x0:17.521, x1:19.813, z0:11, z1:19};
+const SCUT = {x0:1.5835, x1:4.125, z0:5, z1:7.5};
+const yb = z => 8 + 0.5*Math.min(z, WD - z);           // underside line of rafters
+const yt = z => yb(z) + RD;                            // top line of rafters
+const RX = []; for (let k = 0; k <= 22; k++) RX.push(0.0625 + k*16*IN); RX.push(L - 0.0625);
+const WALLS = {
+  W:{s:'x', o:0,  dir:1,  s0:0,  s1:L,      ops:[{a:12,b:18,sill:2.4,head:HEAD}]},
+  E:{s:'x', o:WD, dir:-1, s0:0,  s1:L,      ops:[{a:4.5,b:7.5,sill:2.4,head:HEAD},{a:11,b:14,sill:0,head:HEAD,door:1},{a:19,b:22,sill:2.4,head:HEAD}]},
+  S:{s:'z', o:0,  dir:1,  s0:WT, s1:WD-WT,  ops:[{a:6,b:9,sill:2.4,head:HEAD},{a:14,b:17,sill:0,head:HEAD,door:1}]},
+  N:{s:'z', o:L,  dir:-1, s0:WT, s1:WD-WT,  ops:[{a:11,b:14,sill:2.4,head:HEAD}]}
+};
+const CELLAR_WIN = [{w:'W',a:5,b:7.667},{w:'W',a:22,b:24.667},{w:'E',a:3,b:5.667},{w:'E',a:24,b:26.667}];
+const CW_Y0 = -2.25, CW_Y1 = -0.95;
+
+/* ================= GEOMETRY HELPERS ================= */
+function Coll(){ this.parts = {}; }
+Coll.prototype.add = function(m, g){ (this.parts[m] = this.parts[m] || []).push(g); };
+Coll.prototype.box = function(m, x0, x1, y0, y1, z0, z1){
+  const a = Math.min(x0,x1), b = Math.max(x0,x1), c = Math.min(y0,y1), d = Math.max(y0,y1), e = Math.min(z0,z1), f = Math.max(z0,z1);
+  if (b - a < 1e-4 || d - c < 1e-4 || f - e < 1e-4) return;
+  const g = new THREE.BoxGeometry(b-a, d-c, f-e); g.translate((a+b)/2, (c+d)/2, (e+f)/2); this.add(m, g);
+};
+Coll.prototype.boxM = function(m, x0, x1, y0, y1, z0, z1){ this.box(m,x0,x1,y0,y1,z0,z1); this.box(m,x0,x1,y0,y1,WD-z0,WD-z1); };
+Coll.prototype.cyl = function(m, a, b, r, seg){
+  const A = new THREE.Vector3(a[0],a[1],a[2]), B = new THREE.Vector3(b[0],b[1],b[2]);
+  const len = A.distanceTo(B); if (len < 1e-4) return;
+  const g = new THREE.CylinderGeometry(r, r, len, seg || 12);
+  g.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0), B.clone().sub(A).normalize())));
+  const c = A.add(B).multiplyScalar(0.5); g.translate(c.x, c.y, c.z); this.add(m, g);
+};
+Coll.prototype.cone = function(m, x, y0, y1, z, r0, r1, seg){ const g = new THREE.CylinderGeometry(r1, r0, y1-y0, seg||14); g.translate(x,(y0+y1)/2,z); this.add(m,g); };
+Coll.prototype.ring = function(m, c, r, tube, axis){ const g = new THREE.TorusGeometry(r, tube, 6, 18); if (axis==='x') g.rotateY(Math.PI/2); g.translate(c[0],c[1],c[2]); this.add(m,g); };
+function shp(pts, holes){
+  const s = new THREE.Shape(pts.map(p => new THREE.Vector2(p[0], p[1])));
+  (holes||[]).forEach(h => s.holes.push(new THREE.Path(h.map(p => new THREE.Vector2(p[0], p[1])))));
+  return s;
+}
+function rect(u0,u1,v0,v1){ return [[u0,v0],[u1,v0],[u1,v1],[u0,v1]]; }
+function ext(s, d){ return new THREE.ExtrudeGeometry(s, {depth:d, bevelEnabled:false, curveSegments:4}); }
+// profile in (x,y), extruded along z
+Coll.prototype.xy = function(m, pts, holes, z0, z1){ const g = ext(shp(pts,holes), Math.abs(z1-z0)); g.translate(0,0,Math.min(z0,z1)); this.add(m,g); };
+// profile in (z,y), extruded along x
+Coll.prototype.zy = function(m, pts, holes, x0, x1){ const g = ext(shp(pts,holes), Math.abs(x1-x0)); g.rotateY(-Math.PI/2); g.translate(Math.max(x0,x1),0,0); this.add(m,g); };
+// profile in (x,z), extruded along y
+Coll.prototype.xz = function(m, pts, holes, y0, y1){ const g = ext(shp(pts,holes), Math.abs(y1-y0)); g.rotateX(Math.PI/2); g.translate(0,Math.max(y0,y1),0); this.add(m,g); };
+// mirror a (z,y) profile across the ridge line z = 10
+const mz = pts => pts.map(p => [WD - p[0], p[1]]);
+// box measured relative to a wall: s along the wall, d inward from the outside face of framing
+function wb(P, m, w, s0, s1, y0, y1, d0, d1){
+  const c0 = w.o + w.dir*d0, c1 = w.o + w.dir*d1;
+  if (w.s === 'x') P.box(m, s0, s1, y0, y1, c0, c1); else P.box(m, c0, c1, y0, y1, s0, s1);
+}
+// planar layer with openings, d measured inward from the outside framing face
+function wlayer(P, m, k, d0, d1, pts, holes){
+  const w = WALLS[k], c0 = w.o + w.dir*d0, c1 = w.o + w.dir*d1;
+  if (w.s === 'x') P.xy(m, pts, holes, c0, c1); else P.zy(m, pts, holes, c0, c1);
+}
+function opHoles(w, g){ return w.ops.map(o => rect(o.a-g, o.b+g, o.sill-g, o.head+g)); }
+// exterior skin: off = distance outside framing, t = thickness
+function skin(P, m, off, t, grow){
+  for (const k of ['W','E','S','N']){
+    const w = WALLS[k], e = off + t, y0 = Y_FT - 0.1;
+    let pts;
+    if (w.s === 'x') pts = rect(-e, L + e, y0, 8.1);
+    else { const s0 = -off, s1 = WD + off; pts = [[s0,y0],[s1,y0],[s1,yt(s1)],[10,yt(10)],[s0,yt(s0)]]; }
+    wlayer(P, m, k, -e, -off, pts, opHoles(w, grow||0));
+  }
+}
+function studLayout(w){ const r = []; for (let s = w.s0 + 16*IN; s < w.s1 - 2*T2 - 0.05; s += 16*IN) r.push(s); return r; }
+function inOpening(w, s, pad){ return w.ops.some(o => s + T2/2 > o.a - pad && s - T2/2 < o.b + pad); }
+function fillWall(P, m, k, d0, d1, y0, y1, s0, s1, grow){
+  const w = WALLS[k]; let cur = s0;
+  w.ops.slice().sort((a,b) => a.a - b.a).forEach(o => {
+    const a = o.a - grow, b = o.b + grow;
+    if (a > cur) wb(P, m, w, cur, a, y0, y1, d0, d1);
+    if (!o.door && o.sill - T2 > y0 + 0.05) wb(P, m, w, a, b, y0, o.sill - T2, d0, d1);
+    const top = o.head + D8; if (top < y1 - 0.05) wb(P, m, w, a, b, top, y1, d0, d1);
+    cur = b;
+  });
+  if (cur < s1) wb(P, m, w, cur, s1, y0, y1, d0, d1);
+}
+// sloped roof layer (off/t measured perpendicular to the roof) with a hole for the chimney
+function roofSlab(P, m, side, off, t, z0, z1, xa, xb){
+  xa = xa === undefined ? -1.07 : xa; xb = xb === undefined ? 31.07 : xb;
+  const k = Math.sqrt(1.25), vo = off*k, vt = t*k;
+  const f = z => yt(z) + vo;
+  const pts = (a, b) => [[a,f(a)],[b,f(b)],[b,f(b)+vt],[a,f(a)+vt]];
+  const pieces = [];
+  if (side === 'W' && xb > CH.x0 - 0.05){
+    pieces.push([xa, CH.x0 - 0.05, z0, z1]);
+    if (Math.min(z1, CH.z0 - 0.05) > z0) pieces.push([CH.x0 - 0.05, xb, z0, Math.min(z1, CH.z0 - 0.05)]);
+    if (z1 > Math.max(z0, CH.z1 + 0.05)) pieces.push([CH.x0 - 0.05, xb, Math.max(z0, CH.z1 + 0.05), z1]);
+  } else pieces.push([xa, xb, z0, z1]);
+  pieces.forEach(p => { if (p[3] - p[2] > 1e-3) P.zy(m, pts(p[2], p[3]), null, p[0], p[1]); });
+}
+function boxMinusHole(P, m, x0, x1, z0, z1, y0, y1, h){
+  if (x1 <= h.x0 || x0 >= h.x1 || z1 <= h.z0 || z0 >= h.z1){ P.box(m,x0,x1,y0,y1,z0,z1); return; }
+  if (z0 < h.z0) P.box(m, x0, x1, y0, y1, z0, h.z0);
+  if (z1 > h.z1) P.box(m, x0, x1, y0, y1, h.z1, z1);
+  const za = Math.max(z0, h.z0), zb = Math.min(z1, h.z1);
+  if (x0 < h.x0) P.box(m, x0, h.x0, y0, y1, za, zb);
+  if (x1 > h.x1) P.box(m, h.x1, x1, y0, y1, za, zb);
+}
+
+/* ================= BUILDERS ================= */
+function b_1A(P){
+  const yB0 = GRADE + 1.4, yB1 = GRADE + 1.9;
+  [[0,0,-1,-1],[L,0,1,-1],[0,WD,-1,1],[L,WD,1,1]].forEach(([cx,cz,sx,sz]) => {
+    const zb = cz + sz*5, xb = cx + sx*5;
+    const xA = cx - sx*1.5, xB = cx + sx*4.5;
+    P.box('lumber', xA, xB, yB0, yB1, zb - 0.03, zb + 0.03);
+    [xA, xB].forEach(x => P.box('lumber', x - 0.15, x + 0.15, GRADE - 0.6, yB1 + 0.15, zb + sz*0.03, zb + sz*0.2));
+    const zA = cz - sz*1.5, zB = cz + sz*4.5;
+    P.box('lumber', xb - 0.03, xb + 0.03, yB0, yB1, zA, zB);
+    [zA, zB].forEach(z => P.box('lumber', xb + sx*0.03, xb + sx*0.2, GRADE - 0.6, yB1 + 0.15, z - 0.15, z + 0.15));
+  });
+  const ys = yB1 + 0.01;
+  P.box('string', -5.2, L + 5.2, ys, ys + 0.025, -0.0125, 0.0125);
+  P.box('string', -5.2, L + 5.2, ys, ys + 0.025, WD - 0.0125, WD + 0.0125);
+  P.box('string', -0.0125, 0.0125, ys, ys + 0.025, -5.2, WD + 5.2);
+  P.box('string', L - 0.0125, L + 0.0125, ys, ys + 0.025, -5.2, WD + 5.2);
+}
+function b_1B(P){ P.box('earthT', PIT.x0, PIT.x1, FOOT_BOT - 0.3, GRADE - 0.02, PIT.z0, PIT.z1); }
+function b_2A(P){
+  const o = 0.5, w = FW + 2*o;
+  P.box('footing', -o, L + o, FOOT_BOT, FOOT_TOP, -o, -o + w);
+  P.box('footing', -o, L + o, FOOT_BOT, FOOT_TOP, WD + o - w, WD + o);
+  P.box('footing', -o, -o + w, FOOT_BOT, FOOT_TOP, -o + w, WD + o - w);
+  P.box('footing', L + o - w, L + o, FOOT_BOT, FOOT_TOP, -o + w, WD + o - w);
+}
+function b_2B(P){ [10, 20].forEach(x => P.box('footing', x - 1, x + 1, FOOT_TOP - 1, FOOT_TOP, 9, 11)); }
+function b_2C(P){ P.box('footing', L + 0.5, CH.x1 + 0.45, FOOT_BOT, FOOT_TOP, CH.z0 - 0.45, CH.z1 + 0.45); }
+function b_3A(P){
+  ['W','E'].forEach(k => {
+    const z0 = k === 'W' ? 0 : WD - FW, holes = CELLAR_WIN.filter(c => c.w === k).map(c => rect(c.a, c.b, CW_Y0, CW_Y1));
+    P.xy('concrete', rect(0, L, FOOT_TOP, Y_FT), holes, z0, z0 + FW);
+  });
+  const pk0 = 9.7, pk1 = 10.3, pkY = -1.5;
+  [[0, FW, 1],[L - FW, L, -1]].forEach(([x0, x1, sx]) => {
+    P.box('concrete', x0, x1, FOOT_TOP, pkY, FW, WD - FW);
+    P.box('concrete', x0, x1, pkY, Y_FT, FW, pk0);
+    P.box('concrete', x0, x1, pkY, Y_FT, pk1, WD - FW);
+    const xo = sx > 0 ? [x0, x0 + 0.25] : [x1 - 0.25, x1];
+    P.box('concrete', xo[0], xo[1], pkY, Y_FT, pk0, pk1);
+  });
+}
+function b_3B(P){
+  const t = T2;
+  CELLAR_WIN.forEach(c => {
+    const z0 = c.w === 'W' ? 0 : WD - FW, z1 = z0 + FW;
+    P.box('lumber', c.a, c.b, CW_Y0, CW_Y0 + t, z0, z1);
+    P.box('lumber', c.a, c.b, CW_Y1 - t, CW_Y1, z0, z1);
+    P.box('lumber', c.a, c.a + t, CW_Y0 + t, CW_Y1 - t, z0, z1);
+    P.box('lumber', c.b - t, c.b, CW_Y0 + t, CW_Y1 - t, z0, z1);
+  });
+}
+function b_3C(P){
+  [[FW - 0.417, FW],[L - FW, L - FW + 0.417]].forEach(([x0, x1]) => {
+    P.box('metal', x0, x1, -1.5, -1.45, 9.75, 10.25);
+    P.box('lumber', x0 + 0.02, x1, -1.45, GIR_B, 9.78, 10.22);
+  });
+}
+function b_4A(P){
+  const t = 0.025, y0 = FOOT_TOP, y1 = GRADE + 0.05;
+  P.box('damp', -t, L + t, y0, y1, -t, 0);
+  P.box('damp', -t, L + t, y0, y1, WD, WD + t);
+  P.box('damp', -t, 0, y0, y1, 0, WD);
+  P.box('damp', L, L + t, y0, y1, 0, WD);
+}
+function b_4B(P){
+  const a = -1.25, b = -0.5, y0 = FOOT_BOT, y1 = FOOT_TOP + 0.35, yp = FOOT_BOT + 0.3, r = 2*IN;
+  P.box('gravel', a, L - a, y0, y1, a, b); P.box('gravel', a, L - a, y0, y1, WD - b, WD - a);
+  P.box('gravel', a, b, y0, y1, b, WD - b); P.box('gravel', L - b, L - a, y0, y1, b, WD - b);
+  const m = (a + b)/2;
+  P.cyl('drain', [m, yp, m], [L - m, yp, m], r); P.cyl('drain', [m, yp, WD - m], [L - m, yp, WD - m], r);
+  P.cyl('drain', [m, yp, m], [m, yp, WD - m], r); P.cyl('drain', [L - m, yp, m], [L - m, yp, WD - m], r);
+}
+function b_5A(P){
+  [10, 20].forEach(x => {
+    P.box('metal', x - 0.33, x + 0.33, FOOT_TOP, FOOT_TOP + 0.04, 9.67, 10.33);
+    P.cyl('metal', [x, FOOT_TOP + 0.04, 10], [x, GIR_B - 0.04, 10], 1.75*IN, 16);
+    P.box('metal', x - 0.33, x + 0.33, GIR_B - 0.04, GIR_B, 9.8, 10.2);
+  });
+}
+function b_5B(P){ for (let i = 0; i < 3; i++){ const z = 10 - 1.5*T2 + i*T2; P.box('lumber', FW - 0.4, L - FW + 0.4, GIR_B, Y_JB, z + 0.002, z + T2 - 0.002); } }
+function sillRing(P, m, y0, y1){
+  const w = D6;
+  P.box(m, 0, L, y0, y1, 0, w); P.box(m, 0, L, y0, y1, WD - w, WD);
+  P.box(m, 0, w, y0, y1, w, WD - w); P.box(m, L - w, L, y0, y1, w, WD - w);
+}
+function b_6A(P){ sillRing(P, 'sealer', Y_FT, Y_SILLB); }
+function b_6C(P){ sillRing(P, 'lumber', Y_SILLB, Y_SILLT); }
+function b_6B(P){
+  const c = D6/2, pts = [];
+  [1, 7, 13, 19, 25, 29].forEach(x => { pts.push([x, c]); pts.push([x, WD - c]); });
+  [4, 10.6, 16].forEach(z => { pts.push([c, z]); pts.push([L - c, z]); });
+  pts.forEach(([x, z]) => {
+    P.cyl('bolt', [x, Y_FT - 0.9, z], [x, Y_SILLT + 0.09, z], 0.25*IN, 8);
+    P.cyl('bolt', [x, Y_SILLT, z], [x, Y_SILLT + 0.012, z], 0.07, 12);
+    P.cyl('bolt', [x, Y_SILLT + 0.012, z], [x, Y_SILLT + 0.06, z], 0.05, 6);
+  });
+}
+function b_7A(P){
+  P.box('lumber', 0, L, Y_JB, Y_JT, 0, T2); P.box('lumber', 0, L, Y_JB, Y_JT, WD - T2, WD);
+  P.box('lumber', 0, T2, Y_JB, Y_JT, T2, WD - T2); P.box('lumber', L - T2, L, Y_JB, Y_JT, T2, WD - T2);
+}
+const JX = []; for (let k = 1; k <= 22; k++) JX.push(k*16*IN);
+function b_7B(P){
+  JX.forEach((x, i) => {
+    P.box('lumber', x - T2/2, x + T2/2, Y_JB, Y_JT, T2, 9.98);
+    if (i + 1 !== 14) P.box('lumber', x - T2/2, x + T2/2, Y_JB, Y_JT, 10.02, WD - T2);
+  });
+}
+function b_7C(P){
+  const xs = [T2].concat(JX).concat([L - T2]);
+  [5, 15].forEach(z => {
+    for (let i = 0; i < xs.length - 1; i++){
+      const a = xs[i] + (i === 0 ? 0 : T2/2), b = xs[i+1] - (i + 1 === xs.length - 1 ? 0 : T2/2);
+      if (z === 15 && a > 17.2 && b < 20.1) continue;
+      P.box('lumber', a + 0.003, b - 0.003, Y_JB, Y_JT - 0.01, z - T2/2, z + T2/2);
+    }
+  });
+}
+function b_7D(P){
+  P.box('lumber', STAIR.x0 - T2, STAIR.x0, Y_JB, Y_JT, 10.02, WD - T2);
+  P.box('lumber', STAIR.x1, STAIR.x1 + T2, Y_JB, Y_JT, 10.02, WD - T2);
+  [[STAIR.z0 - 2*T2, STAIR.z0 - T2],[STAIR.z0 - T2, STAIR.z0],[STAIR.z1, STAIR.z1 + T2],[STAIR.z1 + T2, STAIR.z1 + 2*T2]].forEach(([z0, z1]) =>
+    P.box('lumber', STAIR.x0 + 0.002, STAIR.x1 - 0.002, Y_JB, Y_JT, z0 + 0.002, z1 - 0.002));
+  const x = 14*16*IN;
+  P.box('lumber', x - T2/2, x + T2/2, Y_JB, Y_JT, 10.02, STAIR.z0 - 2*T2);
+  P.box('lumber', x - T2/2, x + T2/2, Y_JB, Y_JT, STAIR.z1 + 2*T2, WD - T2);
+}
+function b_8A(P){
+  const g = 0.006;
+  for (let r = 0; r < 5; r++){
+    const z0 = r*4, z1 = z0 + 4, off = (r % 2) ? 4 : 0;
+    const xs = [0]; for (let x = 8 - off; x < L; x += 8) if (x > 0) xs.push(x); xs.push(L);
+    for (let i = 0; i < xs.length - 1; i++)
+      boxMinusHole(P, 'ply', xs[i] + g, xs[i+1] - g, z0 + g, z1 - g, Y_JT, 0, STAIR);
+  }
+}
+function b_9A(P){ P.box('gravel', FW, L - FW, FOOT_TOP, SLAB_BOT, FW, WD - FW); }
+function b_9B(P){ P.box('vapor', FW, L - FW, SLAB_BOT, SLAB_BOT + 0.012, FW, WD - FW); }
+function b_9C(P){ P.box('concrete', FW, L - FW, SLAB_BOT + 0.012, SLAB_TOP, FW, WD - FW); }
+function b_9D(P){
+  const y0 = FOOT_BOT - 0.3, y1 = GRADE - 0.03, t = 0.03;
+  P.box('earth', PIT.x0, PIT.x1, y0, y1, PIT.z0, -t);
+  P.box('earth', PIT.x0, PIT.x1, y0, y1, WD + t, PIT.z1);
+  P.box('earth', PIT.x0, -t, y0, y1, -t, WD + t);
+  P.box('earth', L + t, PIT.x1, y0, y1, -t, CH.z0 - 0.5);
+  P.box('earth', L + t, PIT.x1, y0, y1, CH.z1 + 0.5, WD + t);
+  P.box('earth', CH.x1 + 0.5, PIT.x1, y0, y1, CH.z0 - 0.5, CH.z1 + 0.5);
+  P.box('earth', L + t, CH.x0, y0, y1, CH.z0 - 0.5, CH.z1 + 0.5);
+  P.box('earth', CH.x0, CH.x1 + 0.5, y0, y1, CH.z0 - 0.5, CH.z0);
+  P.box('earth', CH.x0, CH.x1 + 0.5, y0, y1, CH.z1, CH.z1 + 0.5);
+  P.box('earth', CH.x1, CH.x1 + 0.5, y0, y1, CH.z0, CH.z1);
+}
+function b_10A(P){
+  for (const k in WALLS){
+    const w = WALLS[k]; let cur = w.s0;
+    w.ops.filter(o => o.door).forEach(o => { wb(P, 'lumber', w, cur, o.a, 0, T2, 0, WT); cur = o.b; });
+    wb(P, 'lumber', w, cur, w.s1, 0, T2, 0, WT);
+  }
+}
+function b_10B(P){
+  for (const k in WALLS){
+    const w = WALLS[k];
+    studLayout(w).forEach(s => { if (!inOpening(w, s, 2*T2 + 0.04)) wb(P, 'lumber', w, s - T2/2, s + T2/2, T2, STUD_TOP, 0, WT); });
+  }
+}
+function b_10C(P){
+  ['W','E'].forEach(k => { const w = WALLS[k];
+    [[0, T2],[T2, 2*T2],[L - 2*T2, L - T2],[L - T2, L]].forEach(([a, b]) => wb(P, 'lumber', w, a + 0.002, b - 0.002, T2, STUD_TOP, 0, WT)); });
+  ['S','N'].forEach(k => { const w = WALLS[k];
+    [[WT, WT + T2],[WD - WT - T2, WD - WT]].forEach(([a, b]) => wb(P, 'lumber', w, a + 0.002, b - 0.002, T2, STUD_TOP, 0, WT)); });
+}
+function b_10D(P){
+  for (const k in WALLS){ const w = WALLS[k];
+    wb(P, 'lumber', w, w.s0, w.s1, STUD_TOP, STUD_TOP + T2, 0, WT);
+    const a = w.s === 'x' ? 0 : WT, b = w.s === 'x' ? L : WD - WT;
+    wb(P, 'lumber', w, a, b, STUD_TOP + T2, 8, 0, WT);
+  }
+}
+function eachOp(fn){ for (const k in WALLS) WALLS[k].ops.forEach(o => fn(WALLS[k], o, k)); }
+function b_11A(P){ eachOp((w, o) => { wb(P,'lumber',w,o.a - T2,o.b + T2,o.head,o.head + D8,0,T2); wb(P,'lumber',w,o.a - T2,o.b + T2,o.head,o.head + D8,WT - T2,WT); wb(P,'ply',w,o.a - T2,o.b + T2,o.head + 0.02,o.head + D8 - 0.02,T2,WT - T2); }); }
+function b_11B(P){ eachOp((w, o) => { wb(P,'lumber',w,o.a - 2*T2,o.a - T2,T2,STUD_TOP,0,WT); wb(P,'lumber',w,o.b + T2,o.b + 2*T2,T2,STUD_TOP,0,WT); }); }
+function b_11C(P){ eachOp((w, o) => { wb(P,'lumber',w,o.a - T2,o.a,o.door ? 0 : T2,o.head,0,WT); wb(P,'lumber',w,o.b,o.b + T2,o.door ? 0 : T2,o.head,0,WT); }); }
+function b_11D(P){ eachOp((w, o) => { if (!o.door){ wb(P,'lumber',w,o.a,o.b,o.sill - T2,o.sill,0,WT); wb(P,'lumber',w,o.a,o.b,o.sill - 2*T2,o.sill - T2,0,WT); } }); }
+function b_11E(P){
+  eachOp((w, o) => {
+    const xs = studLayout(w).filter(s => s - T2/2 > o.a + 0.05 && s + T2/2 < o.b - 0.05);
+    [o.a + T2/2 + 0.003, o.b - T2/2 - 0.003].forEach(s => { if (!xs.some(x => Math.abs(x - s) < T2)) xs.push(s); });
+    xs.forEach(s => {
+      if (!o.door) wb(P,'lumber',w,s - T2/2,s + T2/2,T2,o.sill - 2*T2,0,WT);
+      if (STUD_TOP - (o.head + D8) > 0.03) wb(P,'lumber',w,s - T2/2,s + T2/2,o.head + D8,STUD_TOP,0,WT);
+    });
+  });
+}
+// partition: axis 'x' runs along x at z = c; 'z' runs along z at x = c
+function partition(P, axis, c, s0, s1, doors){
+  const bx = (a, b, y0, y1) => axis === 'x' ? P.box('lumber', a, b, y0, y1, c, c + WT) : P.box('lumber', c, c + WT, y0, y1, a, b);
+  let cur = s0; (doors||[]).forEach(d => { bx(cur, d[0], 0, T2); cur = d[1]; }); bx(cur, s1, 0, T2);
+  bx(s0, s1, STUD_TOP, STUD_TOP + T2); bx(s0, s1, STUD_TOP + T2, 8);
+  const st = [s0 + T2/2]; for (let s = s0 + 16*IN; s < s1 - T2; s += 16*IN) st.push(s); st.push(s1 - T2/2);
+  st.forEach(s => { if (!(doors||[]).some(d => s + T2/2 > d[0] - 0.02 && s - T2/2 < d[1] + 0.02)) bx(s - T2/2, s + T2/2, T2, STUD_TOP); });
+  (doors||[]).forEach(d => { bx(d[0] - T2, d[0], T2, STUD_TOP); bx(d[1], d[1] + T2, T2, STUD_TOP); bx(d[0], d[1], 6.9, 6.9 + 2*T2); });
+}
+function b_12A(P){
+  partition(P, 'x', 7.5, WT, 7, null);
+  partition(P, 'z', 7, WT, 7.5 + WT, [[4.2, 6.7]]);
+  partition(P, 'z', 21, WT, 9, null);
+  partition(P, 'z', STAIR.x0 - T2 - WT, STAIR.z0 - 0.3, WD - WT, null);
+  partition(P, 'z', STAIR.x1 + T2, STAIR.z0 + 1.0, WD - WT, null);
+}
+function b_12B(P){
+  const n = 12, rise = -SLAB_TOP/n, run = (STAIR.z1 - STAIR.z0)/(n - 1), xa = STAIR.x0 + 0.03, xb = STAIR.x1 - 0.03;
+  [[xa, xa + T2],[xb - T2, xb]].forEach(([x0, x1]) =>
+    P.zy('lumber', [[STAIR.z0, -0.1],[STAIR.z1 + 0.25, SLAB_TOP + 0.45],[STAIR.z1 + 0.25, SLAB_TOP],[STAIR.z1 - 0.55, SLAB_TOP],[STAIR.z0, -0.85]], null, x0, x1));
+  for (let i = 1; i < n; i++){
+    const z0 = STAIR.z0 + (i - 1)*run, y = -i*rise;
+    P.box('lumber', xa + T2, xb - T2, y - 0.09, y, z0 - 0.08, z0 + run);
+  }
+}
+const CJX = RX.map((x, i) => i === RX.length - 1 ? x - T2 : x + T2);
+function b_13A(P){
+  CJX.forEach((x, i) => {
+    if (i === 2){ P.box('lumber', x - T2/2, x + T2/2, 8, 8 + D6, 0, SCUT.z0 - T2); P.box('lumber', x - T2/2, x + T2/2, 8, 8 + D6, SCUT.z1 + T2, WD); }
+    else P.box('lumber', x - T2/2, x + T2/2, 8, 8 + D6, 0, WD);
+  });
+}
+function b_13B(P){
+  P.box('lumber', SCUT.x0, SCUT.x1, 8, 8 + D6, SCUT.z0 - T2, SCUT.z0);
+  P.box('lumber', SCUT.x0, SCUT.x1, 8, 8 + D6, SCUT.z1, SCUT.z1 + T2);
+  P.box('ply', SCUT.x0 + 0.05, SCUT.x1 - 0.05, 8 + D6, 8 + D6 + 0.05, SCUT.z0 + 0.05, SCUT.z1 - 0.05);
+  const t = 0.25;
+  P.box('trim', SCUT.x0 - t, SCUT.x1 + t, 7.9, 7.95, SCUT.z0 - t, SCUT.z0);
+  P.box('trim', SCUT.x0 - t, SCUT.x1 + t, 7.9, 7.95, SCUT.z1, SCUT.z1 + t);
+  P.box('trim', SCUT.x0 - t, SCUT.x0, 7.9, 7.95, SCUT.z0, SCUT.z1);
+  P.box('trim', SCUT.x1, SCUT.x1 + t, 7.9, 7.95, SCUT.z0, SCUT.z1);
+}
+const RIDGE_Z0 = 10 - T2/2, RIDGE_TOP = yt(10), RIDGE_BOT = RIDGE_TOP - D8;
+function b_14A(P){ P.box('lumber', -1, 31, RIDGE_BOT, RIDGE_TOP, RIDGE_Z0, RIDGE_Z0 + T2); }
+const RAFTER_W = [[-1, 7.5],[0, 8],[WT, 8],[WT, 8 + 0.5*WT],[RIDGE_Z0, yb(RIDGE_Z0)],[RIDGE_Z0, yb(RIDGE_Z0) + RD],[-1, 7.5 + RD]];
+function b_14B(P){ RX.forEach(x => { P.zy('lumber', RAFTER_W, null, x - T2/2, x + T2/2); P.zy('lumber', mz(RAFTER_W), null, x - T2/2, x + T2/2); }); }
+function b_14C(P){
+  RX.forEach((x, i) => { if (i % 3 === 1){ const y0 = 11.25, z0 = (y0 - 8)/0.5; P.box('lumber', x + T2/2, x + 1.5*T2, y0, y0 + D4, z0, WD - z0); } });
+}
+function b_14D(P){
+  ['S','N'].forEach(k => {
+    const x0 = k === 'S' ? 0 : L - WT, x1 = x0 + WT;
+    for (let z = WT + 16*IN; z < WD - WT; z += 16*IN){
+      const a = z - T2/2, b = z + T2/2;
+      if (yb(Math.min(a, WD - b)) - 8 < 0.2) continue;
+      P.zy('lumber', [[a, 8],[b, 8],[b, yb(b) - 0.01],[a, yb(a) - 0.01]].concat(a < 10 && b > 10 ? [] : []), null, x0, x1);
+    }
+    P.zy('lumber', [[9.9, 8],[10.1, 8],[10.1, yb(10.1)],[10, yb(10)],[9.9, yb(9.9)]], null, x0, x1);
+  });
+}
+const FLY_W = [[-1, 7.5],[RIDGE_Z0, yb(RIDGE_Z0)],[RIDGE_Z0, yb(RIDGE_Z0) + RD],[-1, 7.5 + RD]];
+function b_14E(P){
+  [[-1, -1 + T2],[31 - T2, 31]].forEach(([a, b]) => { P.zy('lumber', FLY_W, null, a, b); P.zy('lumber', mz(FLY_W), null, a, b); });
+  for (let z = 0.5; z < 9.5; z += 2){
+    [[-1 + T2, 0.0625 - T2/2],[RX[RX.length - 1] + T2/2, 31 - T2]].forEach(([a, b]) => {
+      P.box('lumber', a, b, yt(z) - T2 - 0.03, yt(z) - 0.03, z - D4/2, z + D4/2);
+      P.box('lumber', a, b, yt(WD - z) - T2 - 0.03, yt(WD - z) - 0.03, WD - z - D4/2, WD - z + D4/2);
+    });
+  }
+  P.boxM('trim', -1.0625, 31.0625, 7.42, 8.0, -1.0625, -1);
+  const RAKE = [[-1.0625, 7.42],[10, yb(10) - 0.06],[10, yt(10)],[-1.0625, yt(-1.0625)]];
+  [[-1.0625, -1],[31, 31.0625]].forEach(([a, b]) => { P.zy('trim', RAKE, null, a, b); P.zy('trim', mz(RAKE), null, a, b); });
+}
+function b_15A(P){ skin(P, 'ply', 0, 0.0625, 0); }
+function b_15B(P){ skin(P, 'felt', 0.0625, 0.01, 0); }
+function b_16A(P){ roofSlab(P, 'ply', 'W', 0, 0.042, -1.07, 10); roofSlab(P, 'ply', 'E', 0, 0.042, 10, 21.07); }
+function b_16C(P){ roofSlab(P, 'felt', 'W', 0.042, 0.008, -1.07, 10); roofSlab(P, 'felt', 'E', 0.042, 0.008, 10, 21.07); }
+function b_16D(P){
+  const e = (5*IN)/Math.sqrt(1.25);
+  for (let i = 0; ; i++){
+    const za = -1.08 + i*e; if (za >= 9.95) break;
+    const off = 0.05 + (i % 2)*0.016;
+    roofSlab(P, 'shingle', 'W', off, 0.02, za, Math.min(9.97, za + 2*e), -1.09, 31.09);
+    roofSlab(P, 'shingle', 'E', off, 0.02, Math.max(10.03, WD - za - 2*e), WD - za, -1.09, 31.09);
+  }
+}
+function b_16B(P){
+  const y = yt(-1.07) + 0.06;
+  const D = [[-1.12, y - 0.13],[-1.085, y - 0.13],[-1.085, y],[-0.8, y + 0.1425],[-0.8, y + 0.1625],[-1.12, y + 0.02]];
+  P.zy('metal', D, null, -1.1, 31.1); P.zy('metal', mz(D), null, -1.1, 31.1);
+  const R = [[-1.09, yt(-1.09) - 0.05],[10, yt(10) - 0.05],[10, yt(10) + 0.08],[-1.09, yt(-1.09) + 0.08]];
+  [[-1.1, -1.07],[31.07, 31.1]].forEach(([a, b]) => { P.zy('metal', R, null, a, b); P.zy('metal', mz(R), null, a, b); });
+}
+function b_16E(P){
+  const k = Math.sqrt(1.25), a = 9.4, b = 10.6, base = z => yt(z) + 0.075*k;
+  const pts = [[a, base(a)],[10, base(10) + 0.03],[b, base(b)],[b, base(b) + 0.05],[10, base(10) + 0.1],[a, base(a) + 0.05]];
+  P.zy('shingle', pts, null, -1.09, 31.09);
+}
+function b_17A(P){
+  P.box('brick', CH.x0, CH.x1, FOOT_TOP, CH.top, CH.z0, CH.z1);
+  for (let y = GRADE + 1; y < CH.top - 0.3; y += 1.0) P.box('mortar', CH.x0 - 0.012, CH.x1 + 0.012, y, y + 0.03, CH.z0 - 0.012, CH.z1 + 0.012);
+}
+function b_17B(P){
+  const s = 0.05;
+  P.box('flash', CH.x0 - s, CH.x0, yt(CH.z0) - 0.05, yt(CH.z1) + 0.55, CH.z0 - s, CH.z1 + s);
+  P.zy('flash', [[CH.z0 - s, yt(CH.z0 - s) + 0.05],[CH.z0 - s, yt(CH.z0 - s) + 0.5],[CH.z0, yt(CH.z0) + 0.5],[CH.z0, yt(CH.z0) + 0.05]], null, CH.x0 - s, 31.1);
+  P.box('flash', CH.x0 - s, 31.1, yt(CH.z1) + 0.06, yt(CH.z1) + 0.5, CH.z1, CH.z1 + s);
+  P.box('concrete', CH.x0 - 0.1, CH.x1 + 0.1, CH.top, CH.top + 0.22, CH.z0 - 0.1, CH.z1 + 0.1);
+  P.box('clay', 30.75, 31.55, CH.top + 0.22, CH.top + 0.75, 4.93, 5.73);
+  P.box('metal', 30.6, 31.7, CH.top + 0.95, CH.top + 1.0, 4.78, 5.88);
+  [[30.62, 4.8],[31.68, 4.8],[30.62, 5.86],[31.68, 5.86]].forEach(([x, z]) => P.box('metal', x - 0.02, x + 0.02, CH.top + 0.75, CH.top + 0.95, z - 0.02, z + 0.02));
+}
+function b_18A(P){
+  eachOp((w, o) => { if (o.door) return;
+    const f = 0.15, d0 = -0.1, d1 = 0.22;
+    wb(P,'trim',w,o.a,o.a + f,o.sill,o.head,d0,d1); wb(P,'trim',w,o.b - f,o.b,o.sill,o.head,d0,d1);
+    wb(P,'trim',w,o.a,o.b,o.head - f,o.head,d0,d1); wb(P,'trim',w,o.a,o.b,o.sill,o.sill + f,d0 - 0.05,d1);
+    const mid = (o.sill + o.head)/2;
+    wb(P,'trim',w,o.a + f,o.b - f,mid - 0.06,mid + 0.06,-0.06,0.1);
+    if (o.b - o.a > 4) wb(P,'trim',w,(o.a + o.b)/2 - 0.06,(o.a + o.b)/2 + 0.06,o.sill + f,o.head - f,-0.06,0.1);
+    wb(P,'glass',w,o.a + f,o.b - f,o.sill + f,mid - 0.06,0.02,0.04);
+    wb(P,'glass',w,o.a + f,o.b - f,mid + 0.06,o.head - f,-0.03,-0.01);
+  });
+}
+function b_18B(P){
+  eachOp((w, o) => { if (!o.door) return;
+    const f = 0.12;
+    wb(P,'trim',w,o.a,o.a + f,0,o.head,-0.1,0.25); wb(P,'trim',w,o.b - f,o.b,0,o.head,-0.1,0.25);
+    wb(P,'trim',w,o.a,o.b,o.head - f,o.head,-0.1,0.25); wb(P,'metal',w,o.a + f,o.b - f,0,0.05,-0.12,0.25);
+    wb(P,'door',w,o.a + f,o.b - f,0.05,o.head - f,0.03,0.18);
+    const pw = (o.b - o.a - 2*f - 0.6)/2;
+    [0, 1].forEach(c => {
+      const s0 = o.a + f + 0.2 + c*(pw + 0.2);
+      wb(P,'door',w,s0,s0 + pw,0.5,2.7,-0.0,0.03);
+      wb(P,'door',w,s0,s0 + pw,3.1,4.4,-0.0,0.03);
+      wb(P,'glass',w,s0,s0 + pw,4.8,6.4,0.0,0.02);
+    });
+    wb(P,'metal',w,o.b - f - 0.42,o.b - f - 0.3,3.05,3.25,-0.05,0.03);
+  });
+}
+function b_18C(P){
+  CELLAR_WIN.forEach(c => {
+    const zc = c.w === 'W' ? FW*0.35 : WD - FW*0.35, s = 0.08;
+    P.box('trim', c.a + T2, c.b - T2, CW_Y0 + T2, CW_Y0 + T2 + s, zc - 0.05, zc + 0.05);
+    P.box('trim', c.a + T2, c.b - T2, CW_Y1 - T2 - s, CW_Y1 - T2, zc - 0.05, zc + 0.05);
+    P.box('trim', c.a + T2, c.a + T2 + s, CW_Y0 + T2, CW_Y1 - T2, zc - 0.05, zc + 0.05);
+    P.box('trim', c.b - T2 - s, c.b - T2, CW_Y0 + T2, CW_Y1 - T2, zc - 0.05, zc + 0.05);
+    P.box('trim', (c.a + c.b)/2 - 0.04, (c.a + c.b)/2 + 0.04, CW_Y0 + T2, CW_Y1 - T2, zc - 0.05, zc + 0.05);
+    P.box('glass', c.a + T2 + s, c.b - T2 - s, CW_Y0 + T2 + s, CW_Y1 - T2 - s, zc - 0.01, zc + 0.01);
+  });
+}
+const SID_OFF = 0.0725, SID_T = 0.04;
+function b_19A(P){
+  skin(P, 'siding', SID_OFF, SID_T, 0);
+  const d1 = -(SID_OFF + SID_T), d0 = d1 - 0.035, e = -d0;
+  for (const k in WALLS){
+    const w = WALLS[k], long = w.s === 'x';
+    for (let y = Y_FT + 0.45; ; y += 0.5){
+      let lo, hi;
+      if (long){ if (y > 7.95) break; lo = -e; hi = L + e; }
+      else { const m = 2*(y + 0.06 - 8 - RD); if (m > 9.6) break; lo = Math.max(-SID_OFF, m); hi = WD - lo; }
+      let cur = lo;
+      w.ops.slice().sort((a, b) => a.a - b.a).forEach(o => {
+        if (y + 0.05 > o.sill - 0.15 && y < o.head + 0.32){ if (o.a - 0.3 > cur) wb(P, 'siding', w, cur, o.a - 0.3, y, y + 0.05, d0, d1); cur = Math.max(cur, o.b + 0.3); }
+      });
+      if (hi > cur) wb(P, 'siding', w, cur, hi, y, y + 0.05, d0, d1);
+    }
+  }
+}
+function b_19B(P){
+  const o = SID_OFF + SID_T, t = 0.06, wd = D4;
+  [[0, 0, -1, -1],[L, 0, 1, -1],[0, WD, -1, 1],[L, WD, 1, 1]].forEach(([cx, cz, sx, sz]) => {
+    P.box('trim', cx + sx*(o + t), cx - sx*wd, Y_FT - 0.05, 8.05, cz + sz*o, cz + sz*(o + t));
+    P.box('trim', cx + sx*o, cx + sx*(o + t), Y_FT - 0.05, 8.05, cz + sz*(o + t), cz - sz*wd);
+  });
+  eachOp((w, op) => {
+    const d1 = -o, d0 = -o - t, c = 0.29;
+    wb(P,'trim',w,op.a - c,op.b + c,op.head,op.head + c,d0,d1);
+    wb(P,'trim',w,op.a - c,op.a,op.door ? -0.05 : op.sill,op.head,d0,d1);
+    wb(P,'trim',w,op.b,op.b + c,op.door ? -0.05 : op.sill,op.head,d0,d1);
+    wb(P,'trim',w,op.a - c - 0.05,op.b + c + 0.05,op.head + c,op.head + c + 0.05,d0 - 0.05,d1);
+    if (!op.door) wb(P,'trim',w,op.a - c - 0.06,op.b + c + 0.06,op.sill - 0.12,op.sill,d0 - 0.06,0);
+  });
+}
+function b_19C(P){
+  const g0 = -1.52, g1 = -1.07, y0 = 7.3, y1 = 7.75;
+  P.boxM('metal', -1, 31, y0, y0 + 0.03, g0, g1);
+  P.boxM('metal', -1, 31, y0, y1, g0, g0 + 0.03);
+  P.boxM('metal', -1, 31, y0, y1 - 0.06, g1 - 0.03, g1);
+  [[-1.03, -1],[31, 31.03]].forEach(([a, b]) => P.boxM('metal', a, b, y0, y1 - 0.03, g0, g1));
+  [-0.45, 30.45].forEach(x => {
+    P.boxM('metal', x - 0.11, x + 0.11, 6.95, y0, -1.4, -1.18);
+    P.boxM('metal', x - 0.11, x + 0.11, 6.75, 6.95, -1.4, -0.18);
+    P.boxM('metal', x - 0.11, x + 0.11, GRADE + 0.45, 6.75, -0.42, -0.18);
+    P.boxM('metal', x - 0.11, x + 0.11, GRADE + 0.25, GRADE + 0.45, -1.0, -0.18);
+    P.boxM('walk', x - 0.45, x + 0.45, GRADE + 0.02, GRADE + 0.12, -2.4, -1.0);
+  });
+}
+const STOOP = {x0:10, x1:15, z0:WD + 0.12, z1:24, top:-0.55};
+function b_20A(P){
+  P.box('concrete', STOOP.x0, STOOP.x1, GRADE - 0.4, STOOP.top, STOOP.z0, STOOP.z1);
+  for (let i = 1; i <= 2; i++) P.box('concrete', STOOP.x0, STOOP.x1, GRADE - 0.4, STOOP.top - i*0.58, STOOP.z1 + (i - 1)*0.92, STOOP.z1 + i*0.92);
+}
+function b_20B(P){
+  const yT = STOOP.top + 3.0, yB = STOOP.top + 0.35, zEnd = STOOP.z1 + 1.75, yEnd = STOOP.top - 2*0.58;
+  [STOOP.x0 + 0.15, STOOP.x1 - 0.15].forEach(x => {
+    [STOOP.z0 + 0.15, (STOOP.z0 + STOOP.z1)/2, STOOP.z1 - 0.1].forEach(z => P.box('iron', x - 0.06, x + 0.06, STOOP.top, yT + 0.06, z - 0.06, z + 0.06));
+    P.box('iron', x - 0.06, x + 0.06, yEnd, yEnd + 3.0, zEnd - 0.06, zEnd + 0.06);
+    P.box('iron', x - 0.05, x + 0.05, yT, yT + 0.06, STOOP.z0 + 0.15, STOOP.z1 - 0.1);
+    P.box('iron', x - 0.03, x + 0.03, yB, yB + 0.04, STOOP.z0 + 0.15, STOOP.z1 - 0.1);
+    P.cyl('iron', [x, yT + 0.03, STOOP.z1 - 0.1], [x, yEnd + 3.03, zEnd], 0.04, 8);
+    P.cyl('iron', [x, yB + 0.02, STOOP.z1 - 0.1], [x, yEnd + 0.37, zEnd], 0.025, 8);
+    let n = 0;
+    for (let z = STOOP.z0 + 0.5; z < STOOP.z1 - 0.3; z += 0.4, n++){
+      P.box('iron', x - 0.018, x + 0.018, yB, yT, z - 0.018, z + 0.018);
+      if (n % 2 === 0) P.ring('iron', [x, (yB + yT)/2, z + 0.2], 0.16, 0.018, 'x');
+    }
+    for (let z = STOOP.z1 + 0.25; z < zEnd - 0.15; z += 0.4){
+      const f = (z - (STOOP.z1 - 0.1))/(zEnd - (STOOP.z1 - 0.1)), top = yT + f*(yEnd + 3.0 - yT), bot = yB + f*(yEnd + 0.35 - yB);
+      P.box('iron', x - 0.018, x + 0.018, bot, top, z - 0.018, z + 0.018);
+    }
+  });
+}
+function b_20C(P){
+  const x1 = -SID_OFF - SID_T - 0.02, x0 = -4, z0 = 13.2, z1 = 17.8;
+  P.box('concrete', x0, x1, GRADE - 0.4, STOOP.top, z0, z1);
+  for (let i = 1; i <= 2; i++) P.box('concrete', x0 - i*0.92, x0 - (i - 1)*0.92, GRADE - 0.4, STOOP.top - i*0.58, z0, z1);
+}
+const STACK = {x:6.5, z:1.0}, PR = 2*IN;
+function b_21A(P){
+  const y = -6.6, x = STACK.x;
+  P.cyl('pipe', [x, y, STACK.z], [x, 8.1, STACK.z], PR, 14);
+  P.cyl('pipe', [x, y, STACK.z], [x, y, 17], PR, 14);
+  P.cyl('pipe', [x, y + 0.08, 17], [x, y - 0.38, 17], PR, 14);
+  P.cyl('pipe', [x, y - 0.32, 17], [x, y - 0.32, 18], PR, 14);
+  P.cyl('pipe', [x, y - 0.38, 18], [x, y + 0.08, 18], PR, 14);
+  P.cyl('pipe', [x, y, 18], [x, y, 22.5], PR, 14);
+  P.cyl('pipe', [x, y, 18.6], [x, -2.9, 18.6], 1.5*IN, 12);
+  P.cyl('pipe', [x, -2.9, 18.6], [x, -2.9, 21.2], 1.5*IN, 12);
+  P.cyl('pipe', [x, -2.9, 21.2], [x, GRADE + 0.6, 21.2], 1.5*IN, 12);
+  P.box('metal', x - 0.16, x + 0.16, GRADE + 0.6, GRADE + 0.75, 21.04, 21.36);
+  P.cyl('pipe', [x, y + 0.5, STACK.z], [x + 0.3, y + 0.5, STACK.z], 0.12, 12);
+  P.cyl('metal', [x + 0.3, y + 0.5, STACK.z], [x + 0.36, y + 0.5, STACK.z], 0.15, 12);
+  P.cyl('pipe', [x, 0.5, STACK.z], [x + 2, 0.5, STACK.z], 1*IN, 10);
+}
+function b_21B(P){
+  const x = STACK.x, z = STACK.z, top = yt(z) + 1.5;
+  P.cyl('pipe', [x, 8.1, z], [x, top, z], PR, 14);
+  P.cone('flash', x, yt(z) - 0.05, yt(z) + 0.35, z, 0.55, 0.2, 16);
+}
+function b_21C(P){
+  P.box('panel', 11.8, 12.6, 3.3, 4.6, -0.42, -0.12);
+  P.cyl('glass', [12.2, 4.05, -0.42], [12.2, 4.05, -0.5], 0.22, 16);
+  P.box('wire', 12.15, 12.25, -1.6, 3.3, -0.32, -0.22);
+  P.box('wire', 12.15, 12.25, -1.7, -1.6, -0.32, 0.75);
+  P.box('panel', 11.6, 13.0, -4.2, -1.8, FW + 0.01, FW + 0.28);
+  P.box('wire', 12.2, 12.26, -1.8, -0.72, FW + 0.1, FW + 0.16);
+  [3.0, 17.0].forEach(z => P.box('wire', 2, 28, -0.72, -0.68, z - 0.02, z + 0.02));
+  P.box('wire', 12.2, 12.26, -0.72, -0.68, FW + 0.1, 17.0);
+  const outlets = [['W', 4],['W', 9],['W', 22],['W', 26],['E', 3],['E', 9.5],['E', 17],['E', 25.5]];
+  outlets.forEach(([k, s]) => {
+    const w = WALLS[k], zz = k === 'W' ? 3.0 : 17.0;
+    P.box('wire', s - 0.02, s + 0.02, -0.72, -0.68, Math.min(zz, w.o + w.dir*0.15), Math.max(zz, w.o + w.dir*0.15));
+    wb(P, 'wire', w, s - 0.02, s + 0.02, -0.7, 1.25, 0.13, 0.17);
+    wb(P, 'panel', w, s - 0.085, s + 0.085, 1.25, 1.54, 0.05, WT);
+  });
+  wb(P, 'wire', WALLS.E, 10.25, 10.29, -0.7, 4.0, 0.13, 0.17);
+  wb(P, 'panel', WALLS.E, 10.18, 10.36, 4.0, 4.29, 0.05, WT);
+  [[4, 4],[15, 10],[25, 14],[13, 16]].forEach(([x, z]) => P.cyl('panel', [x, 7.86, z], [x, 8.0, z], 0.28, 16));
+}
+function b_21D(P){
+  P.box('furnace', 14, 16.5, SLAB_TOP, -2.2, 2.2, 4.7);
+  P.box('duct', 14.2, 16.3, -2.2, -1.4, 2.4, 4.5);
+  P.box('duct', 14.6, 15.9, -1.95, -1.3, 4.5, 8.4);
+  P.box('duct', 3, 27.5, -1.95, -1.3, 8.4, 9.6);
+  P.cyl('metal', [16.5, -3.0, 3.45], [29.0, -2.6, 5.33], 0.25, 14);
+  P.cyl('metal', [29.0, -2.6, 5.33], [30.6, -2.6, 5.33], 0.25, 14);
+  [4.667, 11.333, 22.0, 26.0].forEach(x => {
+    P.cyl('duct', [x, -1.3, 8.8], [x, -0.4, 8.8], 0.25, 12);
+    P.cyl('duct', [x, -0.4, 8.8], [x, -0.4, 1.8], 0.25, 12);
+    P.box('metal', x - 0.3, x + 0.3, -0.06, 0.03, 1.4, 2.0);
+  });
+  [8.667, 16.667, 27.333].forEach(x => {
+    P.cyl('duct', [x, -1.3, 9.2], [x, -0.4, 9.2], 0.25, 12);
+    P.cyl('duct', [x, -0.4, 9.2], [x, -0.4, 18.2], 0.25, 12);
+    P.box('metal', x - 0.3, x + 0.3, -0.06, 0.03, 17.9, 18.5);
+  });
+}
+function b_22A(P){
+  ['W','E'].forEach(k => fillWall(P, 'insul', k, 0.02, WT - 0.02, T2 + 0.01, STUD_TOP - 0.01, 2*T2, L - 2*T2, 2*T2));
+  ['S','N'].forEach(k => fillWall(P, 'insul', k, 0.02, WT - 0.02, T2 + 0.01, STUD_TOP - 0.01, WT + T2, WD - WT - T2, 2*T2));
+}
+function b_22B(P){ P.xz('insul', rect(WT, L - WT, WT, WD - WT), [rect(SCUT.x0, SCUT.x1, SCUT.z0, SCUT.z1)], 8.0, 8.75); }
+function b_23A(P){
+  const t = 0.042;
+  ['W','E'].forEach(k => wlayer(P, 'drywall', k, WT, WT + t, rect(WT, L - WT, -0.05, 7.96), opHoles(WALLS[k], 0)));
+  ['S','N'].forEach(k => wlayer(P, 'drywall', k, WT, WT + t, rect(WT + t, WD - WT - t, -0.05, 7.96), opHoles(WALLS[k], 0)));
+  P.xz('drywall', rect(WT, L - WT, WT, WD - WT), [rect(SCUT.x0, SCUT.x1, SCUT.z0, SCUT.z1)], 7.958, 8.0);
+}
+function b_24A(P){
+  const i = WT + 0.042;
+  P.xz('floor', rect(i, L - i, i, WD - i), [rect(STAIR.x0, STAIR.x1, STAIR.z0, STAIR.z1)], 0, 0.06);
+}
+function b_24B(P){
+  const xi = L - WT - 0.042;
+  P.box('cabinet', xi - 2.0, xi, 0.06, 2.9, 6.5, 16.5);
+  P.box('counter', xi - 2.1, xi, 2.9, 3.0, 6.45, 16.55);
+  P.box('metal', xi - 1.6, xi - 0.4, 2.95, 3.01, 11.6, 13.4);
+  P.box('cabinet', xi - 1.0, xi, 4.5, 7.0, 6.5, 10.6);
+  P.box('cabinet', xi - 1.0, xi, 4.5, 7.0, 14.4, 16.5);
+  for (let z = 6.5; z < 16.4; z += 2) P.box('trim', xi - 2.02, xi - 2.0, 0.3, 2.7, z + 0.08, z + 1.92);
+  P.box('fixture', xi - 2.6, xi, 0.06, 5.8, 16.6, 19.4);
+}
+function b_24C(P){
+  P.box('fixture', WT + 0.04, 5.3, 0.06, 1.4, WT + 0.04, WT + 2.6);
+  P.box('fixture', WT + 0.04, WT + 0.7, 1.25, 2.6, 4.2, 5.8);
+  P.cyl('fixture', [WT + 1.25, 0.06, 5.0], [WT + 1.25, 1.25, 5.0], 0.42, 18);
+  P.cyl('fixture', [WT + 1.25, 1.25, 5.0], [WT + 1.25, 1.3, 5.0], 0.45, 18);
+  P.box('cabinet', 4.6, 6.6, 0.06, 2.6, 5.85, 7.46);
+  P.box('fixture', 4.55, 6.65, 2.6, 2.75, 5.8, 7.46);
+  P.box('glass', 4.9, 6.3, 3.6, 5.6, 7.44, 7.46);
+}
+function b_25A(P){
+  P.xz('lawn', rect(-25, 55, -22, 48), [rect(-0.14, 30.14, -0.14, 20.14)], GRADE - 0.01, GRADE + 0.06);
+  [[-2.2, 3],[-2.2, 16],[33.5, 12],[8, 22],[20, 22.6],[-1.5, 9]].forEach(([x, z], i) => {
+    const g = new THREE.SphereGeometry(0.9 + (i % 3)*0.2, 12, 8); g.scale(1, 0.8, 1); g.translate(x, GRADE + 0.6, z); P.add('shrub', g);
+  });
+}
+function b_25B(P){ for (let z = STOOP.z1 + 1.84; z < 40; z += 3.5) P.box('walk', 10.9, 14.1, GRADE, GRADE + 0.12, z + 0.02, Math.min(40, z + 3.48)); }
+
+/* ================= COLORS ================= */
+const REAL = {concrete:'#b9b5ab',footing:'#a49f94',lumber:'#ddb877',ply:'#c99f62',brick:'#a7462f',mortar:'#d9d2c4',shingle:'#565d66',felt:'#34363b',
+  siding:'#f3f0e7',trim:'#ffffff',glass:'#8fc8ec',metal:'#8d959d',iron:'#24272b',earthT:'#8c6b47',earth:'#8a6a46',gravel:'#a29e96',damp:'#1f2023',
+  drain:'#2f3032',insul:'#f2a4b6',drywall:'#ecebe6',pipe:'#3e4044',wire:'#e1b12c',panel:'#9ba4ad',duct:'#c4cbd2',furnace:'#7c8996',floor:'#b47c45',
+  cabinet:'#8a5a32',counter:'#dcd8cf',fixture:'#fbfbfb',lawn:'#69a84c',walk:'#d0ccc3',string:'#e53935',door:'#7b2f2f',flash:'#b87333',sealer:'#3f78d4',
+  vapor:'#dfe7ef',bolt:'#6c737a',shrub:'#3c7a37',clay:'#c0714a'};
+const TRANSP = {glass:0.45, earthT:0.2, vapor:0.75};
+function hexToHsl(h){ const c = new THREE.Color(h), o = {}; c.getHSL(o); return o; }
+function colorFor(scheme, key, step, idx){
+  if (scheme === 'real') return REAL[key] || '#cccccc';
+  if (scheme === 'cm'){
+    if (key === 'glass') return '#d7ecf7';
+    if (key === 'earthT' || key === 'earth') return '#cfb38a';
+    if (key === 'lawn' || key === 'shrub') return '#d9cfb4';
+    if (['concrete','footing','brick','mortar','gravel','walk','clay','damp','drain'].includes(key)) return '#f0e2c2';
+    if (key === 'ply' || key === 'cabinet' || key === 'floor') return '#dcbc87';
+    return '#e9cf9c';
+  }
+  if (scheme === 'bp') return '#5ec8ff';
+  const base = new THREE.Color(PHASES[step.phase]), hsl = {};
+  base.getHSL(hsl);
+  const l = Math.min(0.8, Math.max(0.28, hsl.l + ((idx % 4) - 1.2)*0.065));
+  return '#' + new THREE.Color().setHSL(hsl.h, hsl.s*0.92, l).getHexString();
+}
+
+/* ================= APP STATE ================= */
+const $ = id => document.getElementById(id);
+const KEY = 'houseBuild3d.state.v1';
+const state = {sel:new Set(), step:1, only:false, scheme:'phase', tags:false, cut:false, hl:null, info:1, flash:null};
+const SUBS = [], SUBMAP = {};
+let renderer, scene, camera, controls, ghostRoot, solidRoot, labelRoot, groundMesh, grid, clipPlane, tween = null;
+const layers = [];   // open overlay names (for Back / Escape)
+
+function fail(msg){ const m = $('msg'); m.textContent = msg; m.style.display = 'grid'; }
+
+
+function init(){
+  const cv = $('cv');
+  renderer = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true, powerPreference:'high-performance'});
+  if (!renderer.getContext()) throw new Error('no webgl');
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x000000, 0);
+  renderer.localClippingEnabled = true;
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(45, 1, 0.3, 600);
+  controls = new THREE.OrbitControls(camera, cv);
+  controls.enableDamping = true; controls.dampingFactor = 0.09;
+  controls.minDistance = 4; controls.maxDistance = 140;
+  controls.maxPolarAngle = Math.PI*0.53;
+  controls.screenSpacePanning = true;
+  controls.touches = {ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN};
+  controls.addEventListener('start', () => { tween = null; });
+  controls.addEventListener('end', saveSoon);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a97a6, 0.85));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.7); sun.position.set(-40, 70, 55); scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.25); fill.position.set(50, 30, -40); scene.add(fill);
+  clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 10);
+  ghostRoot = new THREE.Group(); solidRoot = new THREE.Group(); labelRoot = new THREE.Group();
+  scene.add(ghostRoot, solidRoot, labelRoot);
+  const g = new Coll(); g.xz('ground', rect(-70, 100, -60, 85), [rect(PIT.x0, PIT.x1, PIT.z0, PIT.z1)], GRADE - 0.12, GRADE - 0.04);
+  groundMesh = new THREE.Mesh(mergeGeoms(g.parts.ground), new THREE.MeshLambertMaterial({color:0xe2e6ea}));
+  scene.add(groundMesh);
+  grid = new THREE.GridHelper(160, 80, 0x2f5f99, 0x1d4675); grid.position.set(15, GRADE - 0.03, 10); grid.visible = false; scene.add(grid);
+  buildAll();
+  buildUI();
+  restore();
+  onResize();
+  window.addEventListener('resize', onResize);
+  setupPicking(cv);
+  renderer.setAnimationLoop(loop);
+}
+
+function mergeGeoms(list){
+  const arr = list.map(g => g.index ? g.toNonIndexed() : g);
+  let n = 0; arr.forEach(g => { if (!g.attributes.normal) g.computeVertexNormals(); n += g.attributes.position.count; });
+  const pos = new Float32Array(n*3), nor = new Float32Array(n*3); let o = 0;
+  arr.forEach(g => { pos.set(g.attributes.position.array, o*3); nor.set(g.attributes.normal.array, o*3); o += g.attributes.position.count; g.dispose(); });
+  const m = new THREE.BufferGeometry();
+  m.setAttribute('position', new THREE.BufferAttribute(pos, 3)); m.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+  m.computeBoundingBox(); m.computeBoundingSphere(); return m;
+}
+
+function buildAll(){
+  const dirs = [[-1,0.5,1],[-1.3,0.2,0.6],[-0.5,0.8,1.3],[-1.1,1.0,0.4],[-0.3,0.3,1.4],[-1.4,0.6,1.1]].map(d => new THREE.Vector3(...d).normalize());
+  STEPS.forEach(step => {
+    step.subs.forEach((sd, idx) => {
+      const P = new Coll(); sd.build(P);
+      const group = new THREE.Group(), mats = [], all = [];
+      Object.keys(P.parts).forEach(key => {
+        const geo = mergeGeoms(P.parts[key]);
+        const mat = new THREE.MeshLambertMaterial({color:0xffffff, side:THREE.DoubleSide});
+        mat.userData = {key:key, tr:false, op:1};
+        const mesh = new THREE.Mesh(geo, mat); mesh.userData.sub = sd.id; if (key === 'earthT') mesh.userData.noPick = true;
+        group.add(mesh); mats.push(mat); all.push(geo);
+      });
+      group.visible = false; solidRoot.add(group);
+      // dotted ghost outline of the whole component
+      const pos = []; all.forEach(geo => { const e = new THREE.EdgesGeometry(geo, 35); pos.push(e.attributes.position.array); e.dispose(); });
+      let n = 0; pos.forEach(a => n += a.length); const arr = new Float32Array(n); let o = 0; pos.forEach(a => { arr.set(a, o); o += a.length; });
+      const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.BufferAttribute(arr, 3));
+      const lm = new THREE.LineDashedMaterial({color:0x6f7b88, dashSize:0.22, gapSize:0.16, transparent:true, opacity:0.5, depthWrite:false});
+      const lines = new THREE.LineSegments(lg, lm); lines.computeLineDistances(); ghostRoot.add(lines);
+      const box = new THREE.Box3().setFromObject(group);
+      // label anchor: extreme vertex in a direction that varies by component, so tags spread out
+      const d = dirs[(step.n + idx*2) % dirs.length]; let best = -Infinity; const anc = new THREE.Vector3(), v = new THREE.Vector3();
+      all.forEach(geo => { const a = geo.attributes.position.array; for (let i = 0; i < a.length; i += 9){ v.set(a[i], a[i+1], a[i+2]); const s = v.dot(d); if (s > best){ best = s; anc.copy(v); } } });
+      anc.addScaledVector(d, 0.45);
+      const s = {id:sd.id, title:sd.title, step:step.n, stepObj:step, idx:idx, clip:!!sd.clip, group:group, mats:mats, lines:lines, lineMat:lm, box:box, anchor:anc, vis:false, anim:0, label:null};
+      SUBS.push(s); SUBMAP[s.id] = s;
+    });
+  });
+}
+
+/* ================= UI ================= */
+function buildUI(){
+  $('legend').innerHTML = Object.keys(PHASES).map(p => '<span><i style="background:' + PHASES[p] + '"></i>' + p + '</span>').join('');
+  const pl = $('plist');
+  pl.innerHTML = STEPS.map(st => {
+    const pc = PHASES[st.phase];
+    return '<div class="row" id="row' + st.n + '"><div class="rowtop">' +
+      '<button class="chip" type="button" data-step="' + st.n + '" style="--pc:' + pc + '"><span class="id">' + st.n + '</span><span class="tt">' + st.title + '<br><small>' + st.phase + ' &middot; ' + st.subs.length + ' part' + (st.subs.length > 1 ? 's' : '') + '</small></span></button>' +
+      '<button class="exp" type="button" data-exp="' + st.n + '" aria-label="Show parts of step ' + st.n + '">&#9662;</button></div>' +
+      '<div class="subs">' + st.subs.map(s => '<button class="chip" type="button" data-sub="' + s.id + '" style="--pc:' + pc + '"><span class="id">' + s.id + '</span>' + s.title + '</button>').join('') + '</div></div>';
+  }).join('');
+  pl.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.exp){ $('row' + b.dataset.exp).classList.toggle('x'); return; }
+    if (b.dataset.step){ toggleStep(+b.dataset.step); return; }
+    if (b.dataset.sub) toggleSub(b.dataset.sub);
+  });
+  $('iSubs').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.sub) toggleSub(b.dataset.sub); });
+  $('bParts').onclick = () => isOpen('panel') ? closeLayer('panel') : openLayer('panel');
+  $('pClose').onclick = () => closeLayer('panel');
+  $('infoHead').onclick = () => { if (window.innerWidth >= 900) return; isOpen('info') ? closeLayer('info') : openLayer('info'); };
+  $('bOutline').onclick = () => { state.sel.clear(); state.hl = null; apply(); toast('Outline: every component shown as a dotted outline'); };
+  $('bAll').onclick = $('pAll').onclick = showAll;
+  $('pClear').onclick = () => { state.sel.clear(); state.hl = null; apply(); };
+  $('bOnly').onclick = () => { state.only = !state.only; goStep(state.step, false); };
+  $('bTags').onclick = () => { state.tags = !state.tags; apply(false); };
+  $('bCut').onclick = () => { state.cut = !state.cut; applyCut(); updateTools(); saveSoon(); toast(state.cut ? 'Cutaway: east wall finishes and east half of the roof covering removed' : 'Cutaway off'); };
+  $('sColor').onchange = e => { state.scheme = e.target.value; applyScheme(); saveSoon(); };
+  $('bReset').onclick = () => resetView(true);
+  $('bPrev').onclick = () => goStep(Math.max(1, state.step - 1), true);
+  $('bNext').onclick = () => goStep(Math.min(STEPS.length, state.step + 1), true);
+  $('slider').addEventListener('input', e => goStep(+e.target.value, true));
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape'){ if (layers.length) closeLayer(layers[layers.length - 1]); return; }
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
+    if (e.key === 'ArrowRight'){ e.preventDefault(); $('bNext').click(); }
+    if (e.key === 'ArrowLeft'){ e.preventDefault(); $('bPrev').click(); }
+  });
+  window.addEventListener('popstate', () => { if (layers.length){ const l = layers.pop(); setLayer(l, false); } });
+}
+function isOpen(name){ return layers.includes(name); }
+function setLayer(name, on){ (name === 'panel' ? $('panel') : $('info')).classList.toggle('open', on); if (name === 'panel') $('bParts').classList.toggle('on', on); }
+function openLayer(name){ if (isOpen(name)) return; layers.push(name); setLayer(name, true); try { history.pushState({layer:name}, ''); } catch (e) {} }
+function closeLayer(name){ if (!isOpen(name)) return; if (layers[layers.length - 1] === name){ try { history.back(); return; } catch (e) {} } layers.splice(layers.indexOf(name), 1); setLayer(name, false); }
+let toastT = 0;
+function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 1800); }
+
+function subsOf(n){ return STEPS[n - 1].subs.map(s => s.id); }
+function showAll(){ SUBS.forEach(s => state.sel.add(s.id)); state.hl = null; apply('stagger'); }
+function toggleStep(n){
+  const ids = subsOf(n), all = ids.every(id => state.sel.has(id));
+  ids.forEach(id => all ? state.sel.delete(id) : state.sel.add(id));
+  state.info = n; state.hl = all ? null : n; apply();
+  if (!all) focusStep(n);
+}
+function toggleSub(id){
+  const s = SUBMAP[id];
+  if (state.sel.has(id)) state.sel.delete(id); else { state.sel.add(id); state.flash = {id:id, t:performance.now()}; }
+  state.info = s.step; state.hl = null; apply();
+}
+function goStep(n, fly){
+  state.step = n; state.info = n; state.hl = n;
+  state.sel.clear();
+  STEPS.forEach(st => { if (state.only ? st.n === n : st.n <= n) st.subs.forEach(s => state.sel.add(s.id)); });
+  apply();
+  if (fly) focusStep(n);
+}
+
+function apply(anim){
+  if (anim === undefined) anim = true;
+  const now = performance.now();
+  SUBS.forEach(s => {
+    const want = state.sel.has(s.id);
+    if (want && !s.vis){
+      s.vis = true; s.group.visible = true;
+      if (anim){ s.anim = now + (anim === 'stagger' ? (s.step - 1)*45 : 0); setAnimMats(s, true); }
+    } else if (!want && s.vis){
+      s.vis = false; s.group.visible = false; s.anim = 0; s.group.position.y = 0; setAnimMats(s, false);
+    }
+  });
+  updateLabels(); updateChips(); updateInfo(); updateTools(); resetEmissive(); saveSoon();
+}
+function setAnimMats(s, on){
+  s.mats.forEach(m => {
+    if (on){ m.transparent = true; m.opacity = 0; m.depthWrite = false; }
+    else { m.transparent = m.userData.tr; m.opacity = m.userData.op; m.depthWrite = m.userData.dw !== false; }
+    m.needsUpdate = true;
+  });
+}
+function updateChips(){
+  document.querySelectorAll('[data-sub]').forEach(b => b.classList.toggle('on', state.sel.has(b.dataset.sub)));
+  document.querySelectorAll('[data-step]').forEach(b => {
+    const ids = subsOf(+b.dataset.step), k = ids.filter(id => state.sel.has(id)).length;
+    b.classList.toggle('on', k === ids.length); b.classList.toggle('part', k > 0 && k < ids.length);
+  });
+}
+function updateInfo(){
+  const st = STEPS[state.info - 1], pc = PHASES[st.phase];
+  $('iNum').textContent = st.n; $('iNum').style.background = pc;
+  $('iTitle').textContent = st.title;
+  $('iSub').textContent = st.phase + ' \u00b7 step ' + st.n + ' of ' + STEPS.length;
+  $('iWhat').textContent = st.what; $('iWhy').textContent = st.why; $('iSpec').textContent = st.spec;
+  $('iSubs').innerHTML = st.subs.map(s => '<button class="chip' + (state.sel.has(s.id) ? ' on' : '') + '" type="button" data-sub="' + s.id + '" style="--pc:' + pc + '"><span class="id">' + s.id + '</span>' + s.title + '</button>').join('');
+}
+function updateTools(){
+  const cur = STEPS[state.step - 1];
+  $('slider').value = state.step;
+  $('steplabel').innerHTML = '<b>Step ' + state.step + ' of ' + STEPS.length + '</b> \u00b7 ' + cur.title;
+  $('bOnly').classList.toggle('on', state.only);
+  $('bTags').classList.toggle('on', state.tags);
+  $('bCut').classList.toggle('on', state.cut);
+  $('bOutline').classList.toggle('on', state.sel.size === 0);
+  $('bAll').classList.toggle('on', state.sel.size === SUBS.length);
+  $('sColor').value = state.scheme;
+  $('bPrev').disabled = state.step <= 1; $('bNext').disabled = state.step >= STEPS.length;
+  $('bPrev').style.opacity = state.step <= 1 ? 0.45 : 1; $('bNext').style.opacity = state.step >= STEPS.length ? 0.45 : 1;
+}
+
+/* ================= LABELS ================= */
+function makeLabel(s){
+  const c = document.createElement('canvas'); c.width = 160; c.height = 72;
+  const x = c.getContext('2d'), col = PHASES[s.stepObj.phase];
+  x.fillStyle = col; x.strokeStyle = '#ffffff'; x.lineWidth = 6;
+  const r = 22; x.beginPath(); x.moveTo(r + 4, 4); x.arcTo(156, 4, 156, 68, r); x.arcTo(156, 68, 4, 68, r); x.arcTo(4, 68, 4, 4, r); x.arcTo(4, 4, 156, 4, r); x.closePath();
+  x.fill(); x.stroke();
+  x.fillStyle = '#ffffff'; x.font = 'bold 40px -apple-system, Helvetica, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s.id, 80, 38);
+  const tex = new THREE.CanvasTexture(c); tex.minFilter = THREE.LinearFilter;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, depthTest:false, depthWrite:false, transparent:true}));
+  sp.scale.set(1.7, 0.765, 1); sp.position.copy(s.anchor); sp.renderOrder = 999; sp.userData.sub = s.id;
+  labelRoot.add(sp); return sp;
+}
+function updateLabels(){
+  SUBS.forEach(s => {
+    const on = state.tags && s.vis;
+    if (on && !s.label) s.label = makeLabel(s);
+    if (s.label) s.label.visible = on;
+  });
+}
+
+/* ================= COLOR SCHEMES / CUTAWAY / HIGHLIGHT ================= */
+function applyScheme(){
+  const sc = state.scheme, bp = sc === 'bp';
+  document.body.classList.toggle('bp', bp); document.body.classList.toggle('cm', sc === 'cm');
+  SUBS.forEach(s => s.mats.forEach(m => {
+    const key = m.userData.key;
+    m.color.set(colorFor(sc, key, s.stepObj, s.idx));
+    let op = 1, tr = false, dw = true;
+    if (bp){ op = key === 'glass' ? 0.18 : 0.26; tr = true; dw = false; }
+    else if (TRANSP[key] !== undefined){ op = TRANSP[key]; tr = true; dw = key !== 'earthT' && key !== 'glass'; }
+    m.userData.op = op; m.userData.tr = tr; m.userData.dw = dw;
+    if (!s.anim){ m.opacity = op; m.transparent = tr; m.depthWrite = dw; }
+    m.needsUpdate = true;
+  }));
+  SUBS.forEach(s => { const dense = DENSE.includes(s.id); s.lineMat.color.set(bp ? 0xa9dcff : (sc === 'cm' ? 0x9a8260 : 0x6f7b88)); s.lineMat.opacity = (bp ? 0.55 : 0.45)*(dense ? 0.35 : 1); });
+  groundMesh.material.color.set(bp ? 0x0c2a50 : sc === 'real' ? 0xb8a688 : sc === 'cm' ? 0xf4f2ec : 0xdde2e7);
+  grid.visible = bp;
+  updateTools(); resetEmissive();
+}
+const DENSE = ['16D','19A','16C','15B','8A'];
+function applyCut(){
+  SUBS.forEach(s => {
+    if (!s.clip) return;
+    const planes = state.cut ? [clipPlane] : [];
+    s.mats.forEach(m => { m.clippingPlanes = planes; m.needsUpdate = true; });
+    s.lineMat.clippingPlanes = planes; s.lineMat.needsUpdate = true;
+  });
+}
+function resetEmissive(){ SUBS.forEach(s => s.mats.forEach(m => { m.emissive.setHex(0x000000); m.emissiveIntensity = 1; })); }
+
+/* ================= CAMERA ================= */
+function aspectFactor(){ const a = camera.aspect; return a < 1 ? Math.min(2.3, 0.95/a) : 1; }
+function viewDir(under){ return new THREE.Vector3(-0.62, under ? 0.95 : 0.5, 0.95).normalize(); }
+function resetView(fly){
+  const t = new THREE.Vector3(15, 1.5, 10), p = t.clone().addScaledVector(viewDir(false), 46*aspectFactor());
+  if (fly) flyTo(t, p); else { camera.position.copy(p); controls.target.copy(t); controls.update(); }
+}
+function focusStep(n){
+  const box = new THREE.Box3();
+  subsOf(n).forEach(id => box.union(SUBMAP[id].box));
+  if (box.isEmpty()) return;
+  const c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3()).length();
+  const dist = Math.min(66, Math.max(24, size*1.35))*aspectFactor();
+  const under = box.max.y < 0.5;
+  flyTo(c, c.clone().addScaledVector(viewDir(under), dist));
+}
+function flyTo(t, p){ tween = {t0:performance.now(), dur:850, fp:camera.position.clone(), ft:controls.target.clone(), tp:p, tt:t}; }
+
+/* ================= PICKING ================= */
+function setupPicking(cv){
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let down = null;
+  cv.addEventListener('pointerdown', e => { down = {x:e.clientX, y:e.clientY, t:performance.now(), id:e.pointerId}; });
+  cv.addEventListener('pointerup', e => {
+    if (!down || down.id !== e.pointerId) return;
+    const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null;
+    if (moved > 7 || dt > 500) return;
+    const r = cv.getBoundingClientRect();
+    ptr.set(((e.clientX - r.left)/r.width)*2 - 1, -((e.clientY - r.top)/r.height)*2 + 1);
+    ray.setFromCamera(ptr, camera);
+    const targets = []; SUBS.forEach(s => { if (s.vis) s.group.children.forEach(m => { if (!m.userData.noPick) targets.push(m); }); });
+    const hits = ray.intersectObjects(targets, false);
+    const hit = hits.find(h => !(state.cut && SUBMAP[h.object.userData.sub].clip && h.point.z > 10));
+    if (!hit) return;
+    const s = SUBMAP[hit.object.userData.sub];
+    state.info = s.step; state.flash = {id:s.id, t:performance.now()};
+    updateInfo();
+    if (window.innerWidth < 900) openLayer('info');
+    toast(s.id + '  ' + s.title);
+    saveSoon();
+  });
+}
+
+/* ================= SAVE / RESTORE ================= */
+let saveT = 0;
+function saveSoon(){ clearTimeout(saveT); saveT = setTimeout(save, 400); }
+function save(){
+  try {
+    const p = camera.position, t = controls.target;
+    localStorage.setItem(KEY, JSON.stringify({sel:[...state.sel], step:state.step, only:state.only, scheme:state.scheme, tags:state.tags, cut:state.cut, hl:state.hl, info:state.info,
+      cam:[p.x, p.y, p.z, t.x, t.y, t.z].map(v => +v.toFixed(3))}));
+  } catch (e) {}
+}
+function restore(){
+  let d = null; try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  camera.aspect = window.innerWidth/Math.max(1, window.innerHeight);
+  if (d && typeof d === 'object'){
+    (d.sel || []).forEach(id => { if (SUBMAP[id]) state.sel.add(id); });
+    state.step = Math.min(25, Math.max(1, d.step | 0 || 1)); state.only = !!d.only; state.tags = !!d.tags; state.cut = !!d.cut;
+    state.scheme = ['phase','real','cm','bp'].includes(d.scheme) ? d.scheme : 'phase';
+    state.hl = d.hl || null; state.info = Math.min(25, Math.max(1, d.info | 0 || state.step));
+  }
+  applyScheme(); applyCut(); apply(false);
+  if (d && Array.isArray(d.cam) && d.cam.length === 6 && d.cam.every(Number.isFinite)){
+    camera.position.set(d.cam[0], d.cam[1], d.cam[2]); controls.target.set(d.cam[3], d.cam[4], d.cam[5]); controls.update();
+  } else resetView(false);
+}
+
+/* ================= LOOP ================= */
+function onResize(){
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w/Math.max(1, h);
+  if (w >= 900) camera.setViewOffset(w, h, -186, 40, w, h); else if (camera.view) camera.clearViewOffset();
+  camera.updateProjectionMatrix();
+  document.documentElement.style.setProperty('--hh', $('hdr').offsetHeight + 'px');
+  document.documentElement.style.setProperty('--dh', $('dock').offsetHeight + 'px');
+}
+const ease = k => k < 0.5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3)/2;
+function loop(now){
+  if (tween){
+    const k = Math.min(1, (now - tween.t0)/tween.dur), e = ease(k);
+    camera.position.lerpVectors(tween.fp, tween.tp, e); controls.target.lerpVectors(tween.ft, tween.tt, e);
+    if (k >= 1){ tween = null; saveSoon(); }
+  }
+  controls.update();
+  for (const s of SUBS){
+    if (!s.anim) continue;
+    const k = Math.max(0, Math.min(1, (now - s.anim)/420)), e = 1 - Math.pow(1 - k, 3);
+    s.group.position.y = (1 - e)*1.6;
+    s.mats.forEach(m => m.opacity = m.userData.op*e);
+    if (k >= 1){ s.anim = 0; s.group.position.y = 0; setAnimMats(s, false); }
+  }
+  const pulse = 0.5 + 0.5*Math.sin(now/260);
+  if (state.hl){
+    const hc = state.scheme === 'bp' ? 0x88e0ff : 0xffd27a;
+    subsOf(state.hl).forEach(id => { const s = SUBMAP[id]; if (s.vis) s.mats.forEach(m => { m.emissive.setHex(hc); m.emissiveIntensity = 0.1 + 0.16*pulse; }); });
+  }
+  if (state.flash){
+    const s = SUBMAP[state.flash.id], age = now - state.flash.t;
+    if (age > 1600){ s.mats.forEach(m => { m.emissive.setHex(0); }); state.flash = null; if (state.hl) resetEmissive(); }
+    else if (s.vis) s.mats.forEach(m => { m.emissive.setHex(0xffffff); m.emissiveIntensity = 0.55*(0.5 + 0.5*Math.cos(age/120)); });
+  }
+  renderer.render(scene, camera);
+}
+/* ================= START ================= */
+if (typeof THREE === 'undefined' || !THREE.OrbitControls) fail('The 3D library could not be loaded. Check the internet connection and reload the page.');
+else {
+  try { init(); }
+  catch (e){ console.error(e); fail('3D graphics (WebGL) are not available in this browser. Try a current version of Safari, Chrome or Edge.'); }
+}
+</script>
+</body>
+</html>
